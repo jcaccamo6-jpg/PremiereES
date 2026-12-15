@@ -1,0 +1,181 @@
+{
+  "titreSite": "1re — Enseignement Scientifique",
+  "sousTitre": "Supports de cours, activités et fiches méthodes",
+  "themes": [
+    {
+      "id": "theme-1",
+      "numero": "Thème 1",
+      "titre": "Une longue histoire de la matière",
+      "couleur": "#2563eb",
+      "chapitres": [
+        {
+          "id": "chap-1-1",
+          "numero": "Chapitre 1",
+          "titre": "Les éléments chimiques, une organisation de la matière",
+          "seances": [
+            {
+              "code": "Séance 111",
+              "titre": "Les éléments chimiques terrestres et leur origine",
+              "activites": [],
+              "capacites": [
+                "Analyser et produire des représentations graphiques"
+              ],
+              "supports": [
+                "Diagramme de répartition des éléments chimiques dans l’Univers",
+                "Tableau de répartition des éléments chimiques dans un organisme vivant"
+              ],
+              "documents": [
+                { "label": "Fiche séance (PDF)", "url": "https://drive.google.com/file/d/TON_ID_111/view?usp=sharing" }
+              ]
+            },
+            {
+              "code": "Séance 112",
+              "titre": "La matière qui compose la vie",
+              "activites": [],
+              "capacites": [
+                "Observation et comparaison de molécules",
+                "Comprendre une expérience historique",
+                "Avoir un regard critique"
+              ],
+              "supports": [
+                "Molécules minérale et organique",
+                "Expérience de Miller",
+                "Article de National Geographic"
+              ],
+              "documents": [
+                { "label": "Activité & Cours (PDF)", "url": "https://drive.google.com/file/d/TON_ID_112/view?usp=sharing" }
+              ]
+            },
+            {
+              "code": "Séance 113",
+              "titre": "La vie sur Terre, une exception",
+              "activites": [],
+              "capacites": [
+                "Formaliser mathématiquement un problème biologique",
+                "Extraire des informations de documents",
+                "Avoir un regard critique"
+              ],
+              "supports": [
+                "Équation de Drake",
+                "Documents liés à la place de la Terre et aux conditions de la vie",
+                "Paradoxe de Fermi"
+              ],
+              "documents": [
+                { "label": "Support élève (PDF)", "url": "" }
+              ]
+            },
+            {
+              "code": "Séance 114",
+              "titre": "Le rapport de notre civilisation à l’énergie",
+              "activites": [],
+              "capacites": [
+                "Comprendre les enjeux de la transition énergétique"
+              ],
+              "supports": [
+                "Échelle de Kardashev",
+                "Calcul du niveau d’énergie d’une civilisation et capacité d’utilisation de l’énergie solaire"
+              ],
+              "documents": [
+                { "label": "Activité (PDF)", "url": "" }
+              ]
+            },
+            {
+              "code": "Séance 115",
+              "titre": "Les cristaux dans les roches",
+              "activites": [
+                "Activité 1 : Distinguer les échelles d’organisation",
+                "Activité 2 : La nature, architecte des cristaux"
+              ],
+              "capacites": [
+                "Relier l’organisation minérale de la maille à la roche",
+                "Observer, comparer et manipuler afin de comprendre l’organisation minérale en fonction de la vitesse de refroidissement"
+              ],
+              "supports": [
+                "Document du livre sur les échelles d’organisation du vivant à compléter",
+                "Échantillons de basalte et de gabbro"
+              ],
+              "documents": [
+                { "label": "TP Cristaux (PDF)", "url": "" }
+              ]
+            },
+            {
+              "code": "Séance 116",
+              "titre": "Les cristaux dans le monde vivant",
+              "activites": [
+                "Démarche d’investigation sur les calculs rénaux"
+              ],
+              "capacites": [
+                "Comprendre l’organisation d’un cristal et son impact sur la santé humaine"
+              ],
+              "supports": [
+                "Activité sur la découverte d’un cristal dans le monde vivant"
+              ],
+              "documents": [
+                { "label": "Démarche d'investigation (PDF)", "url": "" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chap-1-2",
+          "numero": "Chapitre 2",
+          "titre": "Une structure complexe, la cellule vivante",
+          "seances": [
+            {
+              "code": "Séance 121",
+              "titre": "La théorie cellulaire",
+              "activites": [
+                "Activité : Comprendre les difficultés rencontrées par les pionniers de l’observation cellulaire"
+              ],
+              "capacites": [
+                "Manipuler afin de réaliser une coupe de tige de sureau",
+                "Observer en utilisant divers dispositifs (loupe binoculaire / microscope optique)"
+              ],
+              "supports": [
+                "Tige de sureau",
+                "Loupe binoculaire et microscope optique"
+              ],
+              "documents": [
+                { "label": "Fiche TP (PDF)", "url": "" }
+              ]
+            },
+            {
+              "code": "Séance 122",
+              "titre": "Voir au microscope, jusqu’où ?",
+              "activites": [
+                "Activité 1 : Le top des microscopes",
+                "Activité 2 : Voir le contenu des cellules"
+              ],
+              "capacites": [
+                "Extraire et organiser des informations à partir de micrographies, textes et documents du livre"
+              ],
+              "supports": [
+                "Documents du livre sur MEB et MET",
+                "Définition des échelles du vivant à partir de documents du livre"
+              ],
+              "documents": [
+                { "label": "Activités 1 & 2 (PDF)", "url": "" }
+              ]
+            },
+            {
+              "code": "Séance 123",
+              "titre": "La membrane plasmique des cellules",
+              "activites": [],
+              "capacites": [
+                "Pratiquer une démarche d’investigation"
+              ],
+              "supports": [
+                "Levures",
+                "Coloration au bleu de méthylène",
+                "Microscope optique"
+              ],
+              "documents": [
+                { "label": "Protocole & Bilan (PDF)", "url": "" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
