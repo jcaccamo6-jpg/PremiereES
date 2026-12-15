@@ -1,10 +1,7 @@
 # Site 1re Enseignement Scientifique — Joris Caccamo
 
 ## Contenu du dossier
-- `index.html` : page principale du site (autonome et synchronisée avec `cours.json`).
-- `cours.json` : données des thèmes, chapitres, PDF de cours dédiés par chapitre, couleurs et séances.
-- `assets/logo.png` : ton logo intégré dans l'en-tête et le pied de page.
-
-## Mise à jour incluse
-- **Séance 115 :** indication **« Cours magistral »** affichée en badge sur la carte de la séance.
-- **Séance 116 :** lien vers `Séance 116.pdf` ajouté dans la zone documents de la séance 116.
+- `index.html` : portail élèves (cours par chapitre, séances, recherche, filtres colorés).
+- `pilotage.html` : page de gestion des accès PDF protégée par le code PIN `2305` (ouvrir ou masquer les PDF non encore vus en classe, et exporter `cours.json`).
+- `cours.json` : données des thèmes, chapitres, PDF de cours, couleurs et séances (avec champ `"visible": true/false` sur chaque document).
+- `assets/logo.png` : logo affiché dans l'en-tête et le pied de page.

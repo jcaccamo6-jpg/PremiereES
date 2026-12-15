@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestion des accès PDF — 1re Enseignement Scientifique</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --off: #b91c1c;
+      --off-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 70%, #1d4ed8 100%);
+      color: #fff;
+      padding: 1.5rem 1.25rem;
+      border-bottom: 4px solid #3b82f6;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+      border: 2px solid #fff;
+    }
+    h1 { margin: 0; font-size: 1.45rem; font-weight: 800; }
+    .sub { color: #cbd5e1; font-size: 0.9rem; margin: 0.2rem 0 0; }
+    .btn-retour {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    main { padding: 1.75rem 1.25rem 4rem; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-success { background: #15803d; color: #fff; }
+    .chap-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--c-color, #1d4ed8);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 1.4rem;
+    }
+    .chap-title {
+      margin: 0 0 0.85rem;
+      color: var(--c-color, #1d4ed8);
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+    .doc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 0.6rem;
+      background: #f8fafc;
+    }
+    .doc-info { display: flex; flex-direction: column; }
+    .doc-context { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .doc-name { font-size: 0.95rem; font-weight: 700; }
+    .toggle-btn {
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .toggle-btn.on { background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
+    .toggle-btn.off { background: var(--off-bg); color: var(--off); border: 1px solid #fca5a5; }
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      margin-top: 0.65rem;
+    }
+    .note-box {
+      font-size: 0.86rem;
+      color: var(--muted);
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+    }
+
+    /* Écran verrouillage PIN */
+    .lock-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1d4ed8 100%);
+    }
+    .lock-card {
+      background: #fff;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+    .lock-card img {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #1d4ed8;
+      margin-bottom: 0.75rem;
+    }
+    .lock-card h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.3rem;
+      color: #0f172a;
+    }
+    .lock-card p {
+      margin: 0 0 1.25rem;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      font-size: 1.5rem;
+      letter-spacing: 0.45em;
+      padding: 0.65rem 0.9rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      margin-bottom: 0.85rem;
+      font-weight: 800;
+    }
+    .pin-input:focus {
+      border-color: #1d4ed8;
+    }
+    .pin-error {
+      color: #b91c1c;
+      font-size: 0.85rem;
+      font-weight: 700;
+      min-height: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Écran PIN -->
+  <div id="lock-screen" class="lock-screen">
+    <div class="lock-card">
+      <img src="assets/logo.png" alt="Logo Joris Caccamo" />
+      <h2>Accès Enseignant</h2>
+      <p>Saisis le code PIN pour gérer les PDF accessibles aux élèves.</p>
+      <form id="pin-form">
+        <input
+          type="password"
+          id="pin-input"
+          class="pin-input"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="••••"
+          autocomplete="off"
+          required
+        />
+        <div id="pin-error" class="pin-error"></div>
+        <button type="submit" class="btn-primary" style="width:100%;padding:0.7rem;">Déverrouiller</button>
+      </form>
+      <div style="margin-top:1rem;">
+        <a href="index.html" style="font-size:0.84rem;color:#475569;text-decoration:none;">← Retour au site élèves</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interface de gestion (affichée uniquement après saisie du PIN 2305) -->
+  <div id="admin-app" class="hidden">
+    <header>
+      <div class="container top-bar">
+        <div class="brand">
+          <img src="assets/logo.png" alt="Logo Joris Caccamo" />
+          <div>
+            <h1>Pilotage de visibilité des PDF</h1>
+            <p class="sub">Joris Caccamo — 1re Enseignement Scientifique</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button class="btn-secondary" id="btn-verrouiller" type="button">🔒 Verrouiller</button>
+          <a href="index.html" class="btn-retour">← Retour au site élèves</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="panel">
+        <div class="note-box">
+          <strong>Comment ça marche :</strong> Clique sur <em>Visible élèves</em> ou <em>Bloqué (pas encore vu)</em> pour chaque PDF de cours ou de séance. Les changements s'appliquent immédiatement sur <code>index.html</code> dans ton navigateur actuel (via <code>localStorage</code>). Pour publier l'état définitif à tous les élèves sur GitHub Pages / Netlify, clique sur <strong>Télécharger cours.json à jour</strong> et remplace ton fichier <code>cours.json</code>.
+        </div>
+        <div class="actions-row">
+          <button class="btn-success" id="btn-tout-ouvrir">Tout rendre visible</button>
+          <button class="btn-secondary" id="btn-reset">Réinitialiser les réglages locaux</button>
+          <button class="btn-primary" id="btn-telecharger-json">Télécharger cours.json à jour</button>
+          <button class="btn-secondary" id="btn-copier-json">Copier le JSON</button>
+        </div>
+        <textarea id="apercu-json" readonly aria-label="Aperçu du cours.json mis à jour"></textarea>
+      </div>
+
+      <div id="liste-documents"></div>
+    </main>
+  </div>
+
+  <script>
+    const CODE_PIN_ATTENDU = "2305";
+    const AUTH_SESSION_KEY = "1es_pilotage_auth_ok";
+    const STORAGE_KEY = "1es_visibilite_pdf_v1";
+    let baseData = null;
+
+    function debloquerInterface() {
+      document.getElementById("lock-screen").classList.add("hidden");
+      document.getElementById("admin-app").classList.remove("hidden");
+      sessionStorage.setItem(AUTH_SESSION_KEY, "1");
+      if (!baseData) {
+        initPilotage();
+      }
+    }
+
+    function verrouillerInterface() {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      document.getElementById("pin-input").value = "";
+      document.getElementById("pin-error").textContent = "";
+      document.getElementById("admin-app").classList.add("hidden");
+      document.getElementById("lock-screen").classList.remove("hidden");
+    }
+
+    document.getElementById("pin-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const saisi = document.getElementById("pin-input").value.trim();
+      if (saisi === CODE_PIN_ATTENDU) {
+        debloquerInterface();
+      } else {
+        document.getElementById("pin-error").textContent = "Code PIN incorrect.";
+        document.getElementById("pin-input").value = "";
+        document.getElementById("pin-input").focus();
+      }
+    });
+
+    document.getElementById("btn-verrouiller").onclick = verrouillerInterface;
+
+    function getOverrides() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveOverrides(ov) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ov));
+      renderAll();
+    }
+
+    function isVisible(key, item, ov) {
+      if (Object.prototype.hasOwnProperty.call(ov, key)) return Boolean(ov[key]);
+      if (Object.prototype.hasOwnProperty.call(item, "visible")) return Boolean(item.visible);
+      return true;
+    }
+
+    function buildExportData(ov) {
+      const copy = JSON.parse(JSON.stringify(baseData));
+      (copy.themes || []).forEach(t => {
+        (t.chapitres || []).forEach(c => {
+          (c.coursPdf || []).forEach((p, idx) => {
+            if (!p.url) return;
+            const key = `cours::${c.id}::${idx}`;
+            p.visible = isVisible(key, p, ov);
+          });
+          (c.seances || []).forEach((s, sIdx) => {
+            let dIdx = 0;
+            (s.documents || []).forEach(d => {
+              if (!d.url) return;
+              const key = `seance::${c.id}::${s.code || sIdx}::${dIdx}`;
+              d.visible = isVisible(key, d, ov);
+              dIdx++;
+            });
+          });
+        });
+      });
+      return copy;
+    }
+
+    function renderAll() {
+      const ov = getOverrides();
+      const conteneur = document.getElementById("liste-documents");
+      conteneur.innerHTML = "";
+
+      (baseData.themes || []).forEach(theme => {
+        (theme.chapitres || []).forEach(chap => {
+          const entries = [];
+
+          (chap.coursPdf || []).forEach((p, idx) => {
+            if (!p.url) return;
+            entries.push({
+              key: `cours::${chap.id}::${idx}`,
+              contexte: `${theme.numero} · ${chap.numero} — Cours du chapitre`,
+              titre: p.label,
+              visible: isVisible(`cours::${chap.id}::${idx}`, p, ov)
+            });
+          });
+
+          (chap.seances || []).forEach((s, sIdx) => {
+            let dIdx = 0;
+            (s.documents || []).forEach(d => {
+              if (!d.url) return;
+              const key = `seance::${chap.id}::${s.code || sIdx}::${dIdx}`;
+              entries.push({
+                key,
+                contexte: `${theme.numero} · ${chap.numero} — ${s.code} : ${s.titre}`,
+                titre: d.label,
+                visible: isVisible(key, d, ov)
+              });
+              dIdx++;
+            });
+          });
+
+          if (!entries.length) return;
+
+          const bloc = document.createElement("div");
+          bloc.className = "chap-group";
+          bloc.style.setProperty("--c-color", chap.couleur || "#1d4ed8");
+          bloc.innerHTML = `<h2 class="chap-title">${chap.numero} : ${chap.titre}</h2>`;
+
+          entries.forEach(en => {
+            const row = document.createElement("div");
+            row.className = "doc-item";
+            row.innerHTML = `
+              <div class="doc-info">
+                <span class="doc-context">${en.contexte}</span>
+                <span class="doc-name">📄 ${en.titre}</span>
+              </div>
+              <button class="toggle-btn ${en.visible ? "on" : "off"}">
+                ${en.visible ? "✅ Visible élèves" : "🔒 Bloqué (pas vu)"}
+              </button>
+            `;
+            row.querySelector("button").onclick = () => {
+              const next = getOverrides();
+              next[en.key] = !en.visible;
+              saveOverrides(next);
+            };
+            bloc.appendChild(row);
+          });
+
+          conteneur.appendChild(bloc);
+        });
+      });
+
+      const exported = buildExportData(ov);
+      document.getElementById("apercu-json").value = JSON.stringify(exported, null, 2);
+    }
+
+    document.getElementById("btn-tout-ouvrir").onclick = () => {
+      const ov = getOverrides();
+      (baseData.themes || []).forEach(t => {
+        (t.chapitres || []).forEach(c => {
+          (c.coursPdf || []).forEach((p, idx) => {
+            if (p.url) ov[`cours::${c.id}::${idx}`] = true;
+          });
+          (c.seances || []).forEach((s, sIdx) => {
+            let dIdx = 0;
+            (s.documents || []).forEach(d => {
+              if (d.url) {
+                ov[`seance::${c.id}::${s.code || sIdx}::${dIdx}`] = true;
+                dIdx++;
+              }
+            });
+          });
+        });
+      });
+      saveOverrides(ov);
+    };
+
+    document.getElementById("btn-reset").onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderAll();
+    };
+
+    document.getElementById("btn-telecharger-json").onclick = () => {
+      const texte = document.getElementById("apercu-json").value;
+      const blob = new Blob([texte], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "cours.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById("btn-copier-json").onclick = async () => {
+      const texte = document.getElementById("apercu-json").value;
+      try {
+        await navigator.clipboard.writeText(texte);
+        alert("Le contenu de cours.json a été copié dans le presse-papiers.");
+      } catch (e) {
+        alert("Sélectionne et copie le texte dans la zone JSON ci-dessus.");
+      }
+    };
+
+    async function initPilotage() {
+      try {
+        const res = await fetch("cours.json", { cache: "no-store" });
+        if (res.ok) baseData = await res.json();
+      } catch (e) {}
+
+      if (!baseData) {
+        const idxRes = await fetch("index.html").catch(() => null);
+        if (idxRes && idxRes.ok) {
+          const htmlTxt = await idxRes.text();
+          const match = htmlTxt.match(/const DONNEES_PAR_DEFAUT = (\{[\s\S]*?
+    \});/);
+          if (match) baseData = JSON.parse(match[1]);
+        }
+      }
+      if (!baseData) {
+        baseData = { professeur: "Joris Caccamo", themes: [] };
+      }
+      renderAll();
+    }
+
+    if (sessionStorage.getItem(AUTH_SESSION_KEY) === "1") {
+      debloquerInterface();
+    }
+  </script>
+</body>
+</html>

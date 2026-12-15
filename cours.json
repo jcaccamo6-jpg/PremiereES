@@ -19,7 +19,8 @@
           "coursPdf": [
             {
               "label": "Cours complet — Chapitre 1 (PDF)",
-              "url": "https://drive.google.com/file/d/1Qn0T5CpprfgwpbuK7jRjHzsgyF8G1rtV/view?usp=drivesdk"
+              "url": "https://drive.google.com/file/d/1Qn0T5CpprfgwpbuK7jRjHzsgyF8G1rtV/view?usp=drivesdk",
+              "visible": true
             }
           ],
           "seances": [
@@ -38,7 +39,8 @@
               "documents": [
                 {
                   "label": "Séance 111 (PDF)",
-                  "url": "https://drive.google.com/file/d/1-D2Q52u192KDWXGhsHPsdrRVVMct8vEy/view?usp=drivesdk"
+                  "url": "https://drive.google.com/file/d/1-D2Q52u192KDWXGhsHPsdrRVVMct8vEy/view?usp=drivesdk",
+                  "visible": true
                 }
               ]
             },
@@ -60,11 +62,13 @@
               "documents": [
                 {
                   "label": "Séance 112 (PDF)",
-                  "url": "https://drive.google.com/file/d/1JytdIttKve1Zy8uP_uqeHeo36XWK15OL/view?usp=drivesdk"
+                  "url": "https://drive.google.com/file/d/1JytdIttKve1Zy8uP_uqeHeo36XWK15OL/view?usp=drivesdk",
+                  "visible": true
                 },
                 {
                   "label": "Article National Geographic (PDF)",
-                  "url": "https://drive.google.com/file/d/1WtbnFi--ML59bHfZv-G1y87mL0CSR8jK/view?usp=drivesdk"
+                  "url": "https://drive.google.com/file/d/1WtbnFi--ML59bHfZv-G1y87mL0CSR8jK/view?usp=drivesdk",
+                  "visible": true
                 }
               ]
             },
@@ -86,7 +90,8 @@
               "documents": [
                 {
                   "label": "Séance 113 (PDF)",
-                  "url": "https://drive.google.com/file/d/134XUBkW8b1sczpQAVEJmnnsr8A-3OdBg/view?usp=drivesdk"
+                  "url": "https://drive.google.com/file/d/134XUBkW8b1sczpQAVEJmnnsr8A-3OdBg/view?usp=drivesdk",
+                  "visible": true
                 }
               ]
             },
@@ -105,15 +110,18 @@
               "documents": [
                 {
                   "label": "Séance 114 (PDF)",
-                  "url": "https://drive.google.com/file/d/1l34XQ5QHn9YVmq2PEqFYY2CjUHv9uGEa/view?usp=drivesdk"
+                  "url": "https://drive.google.com/file/d/1l34XQ5QHn9YVmq2PEqFYY2CjUHv9uGEa/view?usp=drivesdk",
+                  "visible": true
                 },
                 {
                   "label": "Diaporama (PPTX)",
-                  "url": "https://drive.google.com/file/d/1_m75tsTNXd9O-g2y4jKzsX_3AR_QGuf8/view?usp=drivesdk"
+                  "url": "https://drive.google.com/file/d/1_m75tsTNXd9O-g2y4jKzsX_3AR_QGuf8/view?usp=drivesdk",
+                  "visible": true
                 },
                 {
                   "label": "Vidéo Kardashev (MP4)",
-                  "url": "https://drive.google.com/file/d/1-NHVqI-oTIQUyk3oGrL4AsniT3eKQSo4/view?usp=drivesdk"
+                  "url": "https://drive.google.com/file/d/1-NHVqI-oTIQUyk3oGrL4AsniT3eKQSo4/view?usp=drivesdk",
+                  "visible": true
                 }
               ]
             },
@@ -151,7 +159,8 @@
               "documents": [
                 {
                   "label": "Séance 116 (PDF)",
-                  "url": "https://drive.google.com/file/d/1Zt7dz6yeJULxaXxLqg4rzht5s6DFV3vN/view?usp=drivesdk"
+                  "url": "https://drive.google.com/file/d/1Zt7dz6yeJULxaXxLqg4rzht5s6DFV3vN/view?usp=drivesdk",
+                  "visible": true
                 }
               ]
             }
@@ -167,7 +176,8 @@
           "coursPdf": [
             {
               "label": "Cours complet — Chapitre 2 (PDF)",
-              "url": "https://drive.google.com/file/d/1m4chTuTQuRx_WEaeLQR-vgKqFxPxksMS/view?usp=drivesdk"
+              "url": "https://drive.google.com/file/d/1m4chTuTQuRx_WEaeLQR-vgKqFxPxksMS/view?usp=drivesdk",
+              "visible": true
             }
           ],
           "seances": [
@@ -189,7 +199,8 @@
               "documents": [
                 {
                   "label": "Documents Séance 121 (PDF)",
-                  "url": "https://drive.google.com/file/d/1YT6I9RYbMILUGYlu2WinjcNBTzOnOtFz/view?usp=drivesdk"
+                  "url": "https://drive.google.com/file/d/1YT6I9RYbMILUGYlu2WinjcNBTzOnOtFz/view?usp=drivesdk",
+                  "visible": true
                 }
               ]
             },
@@ -211,11 +222,13 @@
               "documents": [
                 {
                   "label": "Microscopie Séance 122 (PDF)",
-                  "url": "https://drive.google.com/file/d/1pKOC7af-MaGVymSFHrjMnGIh5U8bk-P5/view?usp=drivesdk"
+                  "url": "https://drive.google.com/file/d/1pKOC7af-MaGVymSFHrjMnGIh5U8bk-P5/view?usp=drivesdk",
+                  "visible": true
                 },
                 {
                   "label": "Livre p.58-59 (PDF)",
-                  "url": "https://drive.google.com/file/d/1H5akvERxwUTmLqilykWok_qLvc1WwR3Q/view?usp=drivesdk"
+                  "url": "https://drive.google.com/file/d/1H5akvERxwUTmLqilykWok_qLvc1WwR3Q/view?usp=drivesdk",
+                  "visible": true
                 }
               ]
             },
@@ -235,7 +248,8 @@
               "documents": [
                 {
                   "label": "TP Séance 123 (PDF)",
-                  "url": "https://drive.google.com/file/d/13igHHmezHNH5M38t9x2FhhG4Ojpr_NXP/view?usp=drivesdk"
+                  "url": "https://drive.google.com/file/d/13igHHmezHNH5M38t9x2FhhG4Ojpr_NXP/view?usp=drivesdk",
+                  "visible": true
                 }
               ]
             }
@@ -274,7 +288,8 @@
               "documents": [
                 {
                   "label": "Séance 211 (PDF)",
-                  "url": "https://drive.google.com/file/d/1X2r1mMep_B5NYdipp07z7o95E4VSfGlZ/view?usp=drivesdk"
+                  "url": "https://drive.google.com/file/d/1X2r1mMep_B5NYdipp07z7o95E4VSfGlZ/view?usp=drivesdk",
+                  "visible": true
                 }
               ]
             },
@@ -294,7 +309,8 @@
               "documents": [
                 {
                   "label": "Séance 212 (PDF)",
-                  "url": "https://drive.google.com/file/d/1asGQqnPWclb26tlnkjYr87-Uo3vdOP4g/view?usp=drivesdk"
+                  "url": "https://drive.google.com/file/d/1asGQqnPWclb26tlnkjYr87-Uo3vdOP4g/view?usp=drivesdk",
+                  "visible": true
                 }
               ]
             }
@@ -312,5 +328,6 @@
         }
       ]
     }
-  ]
+  ],
+  "visibilite": {}
 }
