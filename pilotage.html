@@ -31,10 +31,7 @@
       padding: 1.5rem 1.25rem;
       border-bottom: 4px solid #3b82f6;
     }
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1020px; margin: 0 auto; }
     .top-bar {
       display: flex;
       align-items: center;
@@ -42,11 +39,7 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
+    .brand { display: flex; align-items: center; gap: 1rem; }
     .brand img {
       width: 64px;
       height: 64px;
@@ -74,14 +67,8 @@
       border-radius: 12px;
       padding: 1.2rem;
       margin-bottom: 1.5rem;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 0.85rem;
-    }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.85rem; }
     button {
       border: none;
       border-radius: 8px;
@@ -101,12 +88,7 @@
       padding: 1.1rem 1.2rem;
       margin-bottom: 1.4rem;
     }
-    .chap-title {
-      margin: 0 0 0.85rem;
-      color: var(--c-color, #1d4ed8);
-      font-size: 1.1rem;
-      font-weight: 800;
-    }
+    .chap-title { margin: 0 0 0.85rem; color: var(--c-color, #1d4ed8); font-size: 1.1rem; font-weight: 800; }
     .doc-item {
       display: flex;
       align-items: center;
@@ -122,12 +104,7 @@
     .doc-info { display: flex; flex-direction: column; }
     .doc-context { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
     .doc-name { font-size: 0.95rem; font-weight: 700; }
-    .toggle-btn {
-      padding: 0.42rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-    }
+    .toggle-btn { padding: 0.42rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 800; }
     .toggle-btn.on { background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
     .toggle-btn.off { background: var(--off-bg); color: var(--off); border: 1px solid #fca5a5; }
     textarea {
@@ -175,16 +152,8 @@
       border: 3px solid #1d4ed8;
       margin-bottom: 0.75rem;
     }
-    .lock-card h2 {
-      margin: 0 0 0.35rem;
-      font-size: 1.3rem;
-      color: #0f172a;
-    }
-    .lock-card p {
-      margin: 0 0 1.25rem;
-      font-size: 0.9rem;
-      color: #475569;
-    }
+    .lock-card h2 { margin: 0 0 0.35rem; font-size: 1.3rem; color: #0f172a; }
+    .lock-card p { margin: 0 0 1.25rem; font-size: 0.9rem; color: #475569; }
     .pin-input {
       width: 100%;
       text-align: center;
@@ -197,9 +166,7 @@
       margin-bottom: 0.85rem;
       font-weight: 800;
     }
-    .pin-input:focus {
-      border-color: #1d4ed8;
-    }
+    .pin-input:focus { border-color: #1d4ed8; }
     .pin-error {
       color: #b91c1c;
       font-size: 0.85rem;
@@ -217,20 +184,17 @@
       <img src="assets/logo.png" alt="Logo Joris Caccamo" />
       <h2>Accès Enseignant</h2>
       <p>Saisis le code PIN pour gérer les PDF accessibles aux élèves.</p>
-      <form id="pin-form">
-        <input
-          type="password"
-          id="pin-input"
-          class="pin-input"
-          inputmode="numeric"
-          maxlength="4"
-          placeholder="••••"
-          autocomplete="off"
-          required
-        />
-        <div id="pin-error" class="pin-error"></div>
-        <button type="submit" class="btn-primary" style="width:100%;padding:0.7rem;">Déverrouiller</button>
-      </form>
+      <input
+        type="password"
+        id="pin-input"
+        class="pin-input"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="••••"
+        autocomplete="off"
+      />
+      <div id="pin-error" class="pin-error"></div>
+      <button type="button" id="btn-deverrouiller" class="btn-primary" style="width:100%;padding:0.7rem;">Déverrouiller</button>
       <div style="margin-top:1rem;">
         <a href="index.html" style="font-size:0.84rem;color:#475569;text-decoration:none;">← Retour au site élèves</a>
       </div>
@@ -277,7 +241,7 @@
     const AUTH_SESSION_KEY = "1es_pilotage_auth_ok";
     const STORAGE_KEY = "1es_visibilite_pdf_v1";
 
-    const DONNEES_INTEGREES = {
+    const baseData = {
       professeur: "Joris Caccamo",
       etablissement: "Lycée — Saint-Étienne (Académie de Lyon)",
       titreSite: "1re — Enseignement Scientifique",
@@ -293,8 +257,6 @@
               numero: "Chapitre 1",
               titre: "La matière qui nous entoure",
               couleur: "#1d4ed8",
-              couleurSoft: "#eff6ff",
-              couleurBordure: "#bfdbfe",
               coursPdf: [
                 {
                   label: "Cours complet — Chapitre 1 (PDF)",
@@ -306,13 +268,6 @@
                 {
                   code: "Séance 111",
                   titre: "Les éléments chimiques terrestres et leur origine",
-                  modalite: "",
-                  activites: [],
-                  capacites: ["Analyser et produire des représentations graphiques"],
-                  supports: [
-                    "Diagramme de répartition des éléments chimiques dans l’Univers",
-                    "Tableau de répartition des éléments chimiques dans un organisme vivant"
-                  ],
                   documents: [
                     { label: "Séance 111 (PDF)", url: "https://drive.google.com/file/d/1-D2Q52u192KDWXGhsHPsdrRVVMct8vEy/view?usp=drivesdk", visible: true }
                   ]
@@ -320,10 +275,6 @@
                 {
                   code: "Séance 112",
                   titre: "La matière qui compose la vie",
-                  modalite: "",
-                  activites: [],
-                  capacites: ["Observation et comparaison de molécules", "Comprendre une expérience historique", "Avoir un regard critique"],
-                  supports: ["Molécules minérale et organique", "Expérience de Miller", "Article de National Geographic"],
                   documents: [
                     { label: "Séance 112 (PDF)", url: "https://drive.google.com/file/d/1JytdIttKve1Zy8uP_uqeHeo36XWK15OL/view?usp=drivesdk", visible: true },
                     { label: "Article National Geographic (PDF)", url: "https://drive.google.com/file/d/1WtbnFi--ML59bHfZv-G1y87mL0CSR8jK/view?usp=drivesdk", visible: true }
@@ -332,10 +283,6 @@
                 {
                   code: "Séance 113",
                   titre: "La vie sur Terre, une exception",
-                  modalite: "",
-                  activites: [],
-                  capacites: ["Formaliser mathématiquement un problème biologique", "Extraire des informations de documents", "Avoir un regard critique"],
-                  supports: ["Équation de Drake", "Documents liés à la place de la Terre et aux conditions de la vie", "Paradoxe de Fermi"],
                   documents: [
                     { label: "Séance 113 (PDF)", url: "https://drive.google.com/file/d/134XUBkW8b1sczpQAVEJmnnsr8A-3OdBg/view?usp=drivesdk", visible: true }
                   ]
@@ -343,10 +290,6 @@
                 {
                   code: "Séance 114",
                   titre: "Le rapport de notre civilisation à l’énergie",
-                  modalite: "",
-                  activites: [],
-                  capacites: ["Comprendre les enjeux de la transition énergétique"],
-                  supports: ["Échelle de Kardashev", "Calcul du niveau d’énergie d’une civilisation et capacité d’utilisation de l’énergie solaire"],
                   documents: [
                     { label: "Séance 114 (PDF)", url: "https://drive.google.com/file/d/1l34XQ5QHn9YVmq2PEqFYY2CjUHv9uGEa/view?usp=drivesdk", visible: true },
                     { label: "Diaporama (PPTX)", url: "https://drive.google.com/file/d/1_m75tsTNXd9O-g2y4jKzsX_3AR_QGuf8/view?usp=drivesdk", visible: true },
@@ -356,19 +299,11 @@
                 {
                   code: "Séance 115",
                   titre: "Les cristaux dans les roches",
-                  modalite: "Cours magistral",
-                  activites: ["Activité 1 : Distinguer les échelles d’organisation", "Activité 2 : La nature, architecte des cristaux"],
-                  capacites: ["Relier l’organisation minérale de la maille à la roche", "Observer, comparer et manipuler afin de comprendre l’organisation minérale en fonction de la vitesse de refroidissement"],
-                  supports: ["Document du livre sur les échelles d’organisation du vivant à compléter", "Échantillons de basalte et de gabbro"],
                   documents: []
                 },
                 {
                   code: "Séance 116",
                   titre: "Les cristaux dans le monde vivant",
-                  modalite: "",
-                  activites: ["Démarche d’investigation sur les calculs rénaux"],
-                  capacites: ["Comprendre l’organisation d’un cristal et son impact sur la santé humaine"],
-                  supports: ["Activité sur la découverte d’un cristal dans le monde vivant"],
                   documents: [
                     { label: "Séance 116 (PDF)", url: "https://drive.google.com/file/d/1Zt7dz6yeJULxaXxLqg4rzht5s6DFV3vN/view?usp=drivesdk", visible: true }
                   ]
@@ -380,8 +315,6 @@
               numero: "Chapitre 2",
               titre: "La cellule, une structure complexe",
               couleur: "#0f766e",
-              couleurSoft: "#f0fdfa",
-              couleurBordure: "#99f6e4",
               coursPdf: [
                 {
                   label: "Cours complet — Chapitre 2 (PDF)",
@@ -393,10 +326,6 @@
                 {
                   code: "Séance 121",
                   titre: "La théorie cellulaire",
-                  modalite: "",
-                  activites: ["Activité : comprendre les difficultés rencontrées par les pionniers de l’observation cellulaire"],
-                  capacites: ["Manipuler afin de réaliser une coupe de tige de sureau", "Observer en utilisant divers dispositifs (Loupe binoculaire/microscope optique)"],
-                  supports: ["Sureau", "Loupe binoculaire et microscope"],
                   documents: [
                     { label: "Documents Séance 121 (PDF)", url: "https://drive.google.com/file/d/1YT6I9RYbMILUGYlu2WinjcNBTzOnOtFz/view?usp=drivesdk", visible: true }
                   ]
@@ -404,10 +333,6 @@
                 {
                   code: "Séance 122",
                   titre: "Voir au microscope, jusqu’où ?",
-                  modalite: "",
-                  activites: ["Activité 1 : Le top des microscopes", "Activité 2 : Voir le contenu des cellules"],
-                  capacites: ["Extraire et organiser des informations à partir de micrographies, textes et documents du livre"],
-                  supports: ["Documents du livre sur MEB et MET", "Définition des échelles du vivant à partir de documents du livre"],
                   documents: [
                     { label: "Microscopie Séance 122 (PDF)", url: "https://drive.google.com/file/d/1pKOC7af-MaGVymSFHrjMnGIh5U8bk-P5/view?usp=drivesdk", visible: true },
                     { label: "Livre p.58-59 (PDF)", url: "https://drive.google.com/file/d/1H5akvERxwUTmLqilykWok_qLvc1WwR3Q/view?usp=drivesdk", visible: true }
@@ -416,10 +341,6 @@
                 {
                   code: "Séance 123",
                   titre: "La membrane plasmique des cellules",
-                  modalite: "",
-                  activites: [],
-                  capacites: ["Pratiquer une démarche d’investigation"],
-                  supports: ["Levure", "Coloration au bleu de méthylène", "Microscope"],
                   documents: [
                     { label: "TP Séance 123 (PDF)", url: "https://drive.google.com/file/d/13igHHmezHNH5M38t9x2FhhG4Ojpr_NXP/view?usp=drivesdk", visible: true }
                   ]
@@ -438,17 +359,11 @@
               numero: "Chapitre 1",
               titre: "L'énergie reçue par la Terre",
               couleur: "#b45309",
-              couleurSoft: "#fffbeb",
-              couleurBordure: "#fde68a",
               coursPdf: [],
               seances: [
                 {
                   code: "Séance 211",
                   titre: "Effet de serre et avenir climatique terrestre",
-                  modalite: "",
-                  activites: ["Tâche complexe en binôme"],
-                  capacites: [],
-                  supports: ["Mesures de CO2 dans les glaces de l'Antarctique", "Albédo et fonte des glaces", "Solubilité du CO2 et du méthane", "Incendies au Brésil"],
                   documents: [
                     { label: "Séance 211 (PDF)", url: "https://drive.google.com/file/d/1X2r1mMep_B5NYdipp07z7o95E4VSfGlZ/view?usp=drivesdk", visible: true }
                   ]
@@ -456,61 +371,16 @@
                 {
                   code: "Séance 212",
                   titre: "La répartition de l’énergie solaire sur Terre",
-                  modalite: "",
-                  activites: ["Activité 1 : La puissance radiative reçue par une surface", "Activité 2 : La variation de l’énergie reçue au cours de la journée"],
-                  capacites: [],
-                  supports: ["Modélisation angle d'incidence", "Évolution puissance solaire et température à Bernay"],
                   documents: [
                     { label: "Séance 212 (PDF)", url: "https://drive.google.com/file/d/1asGQqnPWclb26tlnkjYr87-Uo3vdOP4g/view?usp=drivesdk", visible: true }
                   ]
                 }
               ]
-            },
-            {
-              id: "chap-2-2",
-              numero: "Chapitre 2",
-              titre: "La conversion de l'énergie solaire par les plantes",
-              couleur: "#6d28d9",
-              couleurSoft: "#f5f3ff",
-              couleurBordure: "#ddd6fe",
-              coursPdf: [],
-              seances: []
             }
           ]
         }
       ]
     };
-
-    let baseData = DONNEES_INTEGREES;
-
-    function debloquerInterface() {
-      document.getElementById("lock-screen").classList.add("hidden");
-      document.getElementById("admin-app").classList.remove("hidden");
-      sessionStorage.setItem(AUTH_SESSION_KEY, "1");
-      renderAll();
-    }
-
-    function verrouillerInterface() {
-      sessionStorage.removeItem(AUTH_SESSION_KEY);
-      document.getElementById("pin-input").value = "";
-      document.getElementById("pin-error").textContent = "";
-      document.getElementById("admin-app").classList.add("hidden");
-      document.getElementById("lock-screen").classList.remove("hidden");
-    }
-
-    document.getElementById("pin-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const saisi = document.getElementById("pin-input").value.trim();
-      if (saisi === CODE_PIN_ATTENDU) {
-        debloquerInterface();
-      } else {
-        document.getElementById("pin-error").textContent = "Code PIN incorrect.";
-        document.getElementById("pin-input").value = "";
-        document.getElementById("pin-input").focus();
-      }
-    });
-
-    document.getElementById("btn-verrouiller").onclick = verrouillerInterface;
 
     function getOverrides() {
       try {
@@ -533,19 +403,17 @@
 
     function buildExportData(ov) {
       const copy = JSON.parse(JSON.stringify(baseData));
-      (copy.themes || []).forEach(t => {
-        (t.chapitres || []).forEach(c => {
+      copy.themes.forEach(t => {
+        t.chapitres.forEach(c => {
           (c.coursPdf || []).forEach((p, idx) => {
             if (!p.url) return;
-            const key = `cours::${c.id}::${idx}`;
-            p.visible = isVisible(key, p, ov);
+            p.visible = isVisible(`cours::${c.id}::${idx}`, p, ov);
           });
           (c.seances || []).forEach((s, sIdx) => {
             let dIdx = 0;
             (s.documents || []).forEach(d => {
               if (!d.url) return;
-              const key = `seance::${c.id}::${s.code || sIdx}::${dIdx}`;
-              d.visible = isVisible(key, d, ov);
+              d.visible = isVisible(`seance::${c.id}::${s.code || sIdx}::${dIdx}`, d, ov);
               dIdx++;
             });
           });
@@ -559,20 +427,154 @@
       const conteneur = document.getElementById("liste-documents");
       conteneur.innerHTML = "";
 
-      (baseData.themes || []).forEach(theme => {
-        (theme.chapitres || []).forEach(chap => {
+      baseData.themes.forEach(theme => {
+        theme.chapitres.forEach(chap => {
           const entries = [];
 
           (chap.coursPdf || []).forEach((p, idx) => {
             if (!p.url) return;
+            const key = `cours::${chap.id}::${idx}`;
             entries.push({
-              key: `cours::${chap.id}::${idx}`,
+              key,
               contexte: `${theme.numero} · ${chap.numero} — Cours du chapitre`,
               titre: p.label,
-              visible: isVisible(`cours::${chap.id}::${idx}`, p, ov)
+              visible: isVisible(key, p, ov)
             });
           });
 
           (chap.seances || []).forEach((s, sIdx) => {
             let dIdx = 0;
-            (s.documents || []).forEach(
+            (s.documents || []).forEach(d => {
+              if (!d.url) return;
+              const key = `seance::${chap.id}::${s.code || sIdx}::${dIdx}`;
+              entries.push({
+                key,
+                contexte: `${theme.numero} · ${chap.numero} — ${s.code} : ${s.titre}`,
+                titre: d.label,
+                visible: isVisible(key, d, ov)
+              });
+              dIdx++;
+            });
+          });
+
+          if (!entries.length) return;
+
+          const bloc = document.createElement("div");
+          bloc.className = "chap-group";
+          bloc.style.setProperty("--c-color", chap.couleur || "#1d4ed8");
+          bloc.innerHTML = `<h2 class="chap-title">${chap.numero} : ${chap.titre}</h2>`;
+
+          entries.forEach(en => {
+            const row = document.createElement("div");
+            row.className = "doc-item";
+            row.innerHTML = `
+              <div class="doc-info">
+                <span class="doc-context">${en.contexte}</span>
+                <span class="doc-name">📄 ${en.titre}</span>
+              </div>
+              <button type="button" class="toggle-btn ${en.visible ? "on" : "off"}">
+                ${en.visible ? "✅ Visible élèves" : "🔒 Bloqué (pas vu)"}
+              </button>
+            `;
+            row.querySelector("button").onclick = () => {
+              const next = getOverrides();
+              next[en.key] = !en.visible;
+              saveOverrides(next);
+            };
+            bloc.appendChild(row);
+          });
+
+          conteneur.appendChild(bloc);
+        });
+      });
+
+      document.getElementById("apercu-json").value = JSON.stringify(buildExportData(ov), null, 2);
+    }
+
+    function debloquerInterface() {
+      document.getElementById("lock-screen").classList.add("hidden");
+      document.getElementById("admin-app").classList.remove("hidden");
+      sessionStorage.setItem(AUTH_SESSION_KEY, "1");
+      renderAll();
+    }
+
+    function verrouillerInterface() {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      document.getElementById("pin-input").value = "";
+      document.getElementById("pin-error").textContent = "";
+      document.getElementById("admin-app").classList.add("hidden");
+      document.getElementById("lock-screen").classList.remove("hidden");
+    }
+
+    document.getElementById("btn-deverrouiller").onclick = () => {
+      const saisi = document.getElementById("pin-input").value.trim();
+      if (saisi === CODE_PIN_ATTENDU) {
+        debloquerInterface();
+      } else {
+        document.getElementById("pin-error").textContent = "Code PIN incorrect.";
+        document.getElementById("pin-input").value = "";
+        document.getElementById("pin-input").focus();
+      }
+    };
+
+    document.getElementById("pin-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        document.getElementById("btn-deverrouiller").click();
+      }
+    });
+
+    document.getElementById("btn-verrouiller").onclick = verrouillerInterface;
+
+    document.getElementById("btn-tout-ouvrir").onclick = () => {
+      const ov = getOverrides();
+      baseData.themes.forEach(t => {
+        t.chapitres.forEach(c => {
+          (c.coursPdf || []).forEach((p, idx) => {
+            if (p.url) ov[`cours::${c.id}::${idx}`] = true;
+          });
+          (c.seances || []).forEach((s, sIdx) => {
+            let dIdx = 0;
+            (s.documents || []).forEach(d => {
+              if (d.url) {
+                ov[`seance::${c.id}::${s.code || sIdx}::${dIdx}`] = true;
+                dIdx++;
+              }
+            });
+          });
+        });
+      });
+      saveOverrides(ov);
+    };
+
+    document.getElementById("btn-reset").onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderAll();
+    };
+
+    document.getElementById("btn-telecharger-json").onclick = () => {
+      const texte = document.getElementById("apercu-json").value;
+      const blob = new Blob([texte], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "cours.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById("btn-copier-json").onclick = async () => {
+      const texte = document.getElementById("apercu-json").value;
+      try {
+        await navigator.clipboard.writeText(texte);
+        alert("Le contenu de cours.json a été copié dans le presse-papiers.");
+      } catch (e) {
+        alert("Sélectionne et copie le texte dans la zone JSON ci-dessus.");
+      }
+    };
+
+    if (sessionStorage.getItem(AUTH_SESSION_KEY) === "1") {
+      debloquerInterface();
+    }
+  </script>
+</body>
+</html>
