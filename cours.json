@@ -1,17 +1,16 @@
 {
   "titreSite": "1re — Enseignement Scientifique",
-  "sousTitre": "Supports de cours, activités et fiches méthodes",
+  "sousTitre": "Supports de cours, activités, vidéos et fiches méthodes",
   "themes": [
     {
       "id": "theme-1",
       "numero": "Thème 1",
       "titre": "Une longue histoire de la matière",
-      "couleur": "#2563eb",
       "chapitres": [
         {
           "id": "chap-1-1",
           "numero": "Chapitre 1",
-          "titre": "Les éléments chimiques, une organisation de la matière",
+          "titre": "La matière qui nous entoure",
           "seances": [
             {
               "code": "Séance 111",
@@ -25,7 +24,8 @@
                 "Tableau de répartition des éléments chimiques dans un organisme vivant"
               ],
               "documents": [
-                { "label": "Fiche séance (PDF)", "url": "https://drive.google.com/file/d/TON_ID_111/view?usp=sharing" }
+                { "label": "Séance 111 (PDF)", "url": "https://drive.google.com/file/d/1-D2Q52u192KDWXGhsHPsdrRVVMct8vEy/view?usp=drivesdk" },
+                { "label": "Cours Ch.1 (PDF)", "url": "https://drive.google.com/file/d/1Qn0T5CpprfgwpbuK7jRjHzsgyF8G1rtV/view?usp=drivesdk" }
               ]
             },
             {
@@ -43,7 +43,8 @@
                 "Article de National Geographic"
               ],
               "documents": [
-                { "label": "Activité & Cours (PDF)", "url": "https://drive.google.com/file/d/TON_ID_112/view?usp=sharing" }
+                { "label": "Séance 112 (PDF)", "url": "https://drive.google.com/file/d/1JytdIttKve1Zy8uP_uqeHeo36XWK15OL/view?usp=drivesdk" },
+                { "label": "Article National Geographic (PDF)", "url": "https://drive.google.com/file/d/1WtbnFi--ML59bHfZv-G1y87mL0CSR8jK/view?usp=drivesdk" }
               ]
             },
             {
@@ -61,7 +62,7 @@
                 "Paradoxe de Fermi"
               ],
               "documents": [
-                { "label": "Support élève (PDF)", "url": "" }
+                { "label": "Séance 113 (PDF)", "url": "https://drive.google.com/file/d/134XUBkW8b1sczpQAVEJmnnsr8A-3OdBg/view?usp=drivesdk" }
               ]
             },
             {
@@ -76,7 +77,9 @@
                 "Calcul du niveau d’énergie d’une civilisation et capacité d’utilisation de l’énergie solaire"
               ],
               "documents": [
-                { "label": "Activité (PDF)", "url": "" }
+                { "label": "Séance 114 (PDF)", "url": "https://drive.google.com/file/d/1l34XQ5QHn9YVmq2PEqFYY2CjUHv9uGEa/view?usp=drivesdk" },
+                { "label": "Diaporama (PPTX)", "url": "https://drive.google.com/file/d/1_m75tsTNXd9O-g2y4jKzsX_3AR_QGuf8/view?usp=drivesdk" },
+                { "label": "Vidéo Kardashev (MP4)", "url": "https://drive.google.com/file/d/1-NHVqI-oTIQUyk3oGrL4AsniT3eKQSo4/view?usp=drivesdk" }
               ]
             },
             {
@@ -95,7 +98,7 @@
                 "Échantillons de basalte et de gabbro"
               ],
               "documents": [
-                { "label": "TP Cristaux (PDF)", "url": "" }
+                { "label": "Cours Ch.1 (PDF)", "url": "https://drive.google.com/file/d/1Qn0T5CpprfgwpbuK7jRjHzsgyF8G1rtV/view?usp=drivesdk" }
               ]
             },
             {
@@ -111,7 +114,7 @@
                 "Activité sur la découverte d’un cristal dans le monde vivant"
               ],
               "documents": [
-                { "label": "Démarche d'investigation (PDF)", "url": "" }
+                { "label": "Cours Ch.1 (PDF)", "url": "https://drive.google.com/file/d/1Qn0T5CpprfgwpbuK7jRjHzsgyF8G1rtV/view?usp=drivesdk" }
               ]
             }
           ]
@@ -119,24 +122,25 @@
         {
           "id": "chap-1-2",
           "numero": "Chapitre 2",
-          "titre": "Une structure complexe, la cellule vivante",
+          "titre": "La cellule, une structure complexe",
           "seances": [
             {
               "code": "Séance 121",
               "titre": "La théorie cellulaire",
               "activites": [
-                "Activité : Comprendre les difficultés rencontrées par les pionniers de l’observation cellulaire"
+                "Activité : comprendre les difficultés rencontrées par les pionniers de l’observation cellulaire"
               ],
               "capacites": [
                 "Manipuler afin de réaliser une coupe de tige de sureau",
-                "Observer en utilisant divers dispositifs (loupe binoculaire / microscope optique)"
+                "Observer en utilisant divers dispositifs (Loupe binoculaire/microscope optique)"
               ],
               "supports": [
-                "Tige de sureau",
-                "Loupe binoculaire et microscope optique"
+                "Sureau",
+                "Loupe binoculaire et microscope"
               ],
               "documents": [
-                { "label": "Fiche TP (PDF)", "url": "" }
+                { "label": "Documents (PDF)", "url": "https://drive.google.com/file/d/1YT6I9RYbMILUGYlu2WinjcNBTzOnOtFz/view?usp=drivesdk" },
+                { "label": "Cours Ch.2 (PDF)", "url": "https://drive.google.com/file/d/1m4chTuTQuRx_WEaeLQR-vgKqFxPxksMS/view?usp=drivesdk" }
               ]
             },
             {
@@ -154,7 +158,9 @@
                 "Définition des échelles du vivant à partir de documents du livre"
               ],
               "documents": [
-                { "label": "Activités 1 & 2 (PDF)", "url": "" }
+                { "label": "Microscopie (PDF)", "url": "https://drive.google.com/file/d/1pKOC7af-MaGVymSFHrjMnGIh5U8bk-P5/view?usp=drivesdk" },
+                { "label": "Livre p.58-59 (PDF)", "url": "https://drive.google.com/file/d/1H5akvERxwUTmLqilykWok_qLvc1WwR3Q/view?usp=drivesdk" },
+                { "label": "Cours Ch.2 (PDF)", "url": "https://drive.google.com/file/d/1m4chTuTQuRx_WEaeLQR-vgKqFxPxksMS/view?usp=drivesdk" }
               ]
             },
             {
@@ -165,15 +171,69 @@
                 "Pratiquer une démarche d’investigation"
               ],
               "supports": [
-                "Levures",
+                "Levure",
                 "Coloration au bleu de méthylène",
-                "Microscope optique"
+                "Microscope"
               ],
               "documents": [
-                { "label": "Protocole & Bilan (PDF)", "url": "" }
+                { "label": "TP Séance 123 (PDF)", "url": "https://drive.google.com/file/d/13igHHmezHNH5M38t9x2FhhG4Ojpr_NXP/view?usp=drivesdk" },
+                { "label": "Cours Ch.2 (PDF)", "url": "https://drive.google.com/file/d/1m4chTuTQuRx_WEaeLQR-vgKqFxPxksMS/view?usp=drivesdk" }
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "theme-2",
+      "numero": "Thème 2",
+      "titre": "Le Soleil, notre source d'énergie",
+      "chapitres": [
+        {
+          "id": "chap-2-1",
+          "numero": "Chapitre 1",
+          "titre": "L'énergie reçue par la Terre",
+          "seances": [
+            {
+              "code": "Séance 211",
+              "titre": "Effet de serre et avenir climatique terrestre",
+              "activites": [
+                "Tâche complexe en binôme"
+              ],
+              "capacites": [],
+              "supports": [
+                "Mesures de CO2 dans les glaces de l'Antarctique",
+                "Albédo et fonte des glaces",
+                "Solubilité du CO2 et du méthane",
+                "Incendies au Brésil"
+              ],
+              "documents": [
+                { "label": "Séance 211 (PDF)", "url": "https://drive.google.com/file/d/1X2r1mMep_B5NYdipp07z7o95E4VSfGlZ/view?usp=drivesdk" }
+              ]
+            },
+            {
+              "code": "Séance 212",
+              "titre": "La répartition de l’énergie solaire sur Terre",
+              "activites": [
+                "Activité 1 : La puissance radiative reçue par une surface",
+                "Activité 2 : La variation de l’énergie reçue au cours de la journée"
+              ],
+              "capacites": [],
+              "supports": [
+                "Modélisation angle d'incidence",
+                "Évolution puissance solaire et température à Bernay"
+              ],
+              "documents": [
+                { "label": "Séance 212 (PDF)", "url": "https://drive.google.com/file/d/1asGQqnPWclb26tlnkjYr87-Uo3vdOP4g/view?usp=drivesdk" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chap-2-2",
+          "numero": "Chapitre 2",
+          "titre": "La conversion de l'énergie solaire par les plantes",
+          "seances": []
         }
       ]
     }
