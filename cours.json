@@ -14,8 +14,6 @@
           "numero": "Chapitre 1",
           "titre": "La matière qui nous entoure",
           "couleur": "#1d4ed8",
-          "couleurSoft": "#eff6ff",
-          "couleurBordure": "#bfdbfe",
           "coursPdf": [
             {
               "label": "Cours complet — Chapitre 1 (PDF)",
@@ -27,15 +25,6 @@
             {
               "code": "Séance 111",
               "titre": "Les éléments chimiques terrestres et leur origine",
-              "modalite": "",
-              "activites": [],
-              "capacites": [
-                "Analyser et produire des représentations graphiques"
-              ],
-              "supports": [
-                "Diagramme de répartition des éléments chimiques dans l’Univers",
-                "Tableau de répartition des éléments chimiques dans un organisme vivant"
-              ],
               "documents": [
                 {
                   "label": "Séance 111 (PDF)",
@@ -47,18 +36,6 @@
             {
               "code": "Séance 112",
               "titre": "La matière qui compose la vie",
-              "modalite": "",
-              "activites": [],
-              "capacites": [
-                "Observation et comparaison de molécules",
-                "Comprendre une expérience historique",
-                "Avoir un regard critique"
-              ],
-              "supports": [
-                "Molécules minérale et organique",
-                "Expérience de Miller",
-                "Article de National Geographic"
-              ],
               "documents": [
                 {
                   "label": "Séance 112 (PDF)",
@@ -75,18 +52,6 @@
             {
               "code": "Séance 113",
               "titre": "La vie sur Terre, une exception",
-              "modalite": "",
-              "activites": [],
-              "capacites": [
-                "Formaliser mathématiquement un problème biologique",
-                "Extraire des informations de documents",
-                "Avoir un regard critique"
-              ],
-              "supports": [
-                "Équation de Drake",
-                "Documents liés à la place de la Terre et aux conditions de la vie",
-                "Paradoxe de Fermi"
-              ],
               "documents": [
                 {
                   "label": "Séance 113 (PDF)",
@@ -98,15 +63,6 @@
             {
               "code": "Séance 114",
               "titre": "Le rapport de notre civilisation à l’énergie",
-              "modalite": "",
-              "activites": [],
-              "capacites": [
-                "Comprendre les enjeux de la transition énergétique"
-              ],
-              "supports": [
-                "Échelle de Kardashev",
-                "Calcul du niveau d’énergie d’une civilisation et capacité d’utilisation de l’énergie solaire"
-              ],
               "documents": [
                 {
                   "label": "Séance 114 (PDF)",
@@ -128,34 +84,11 @@
             {
               "code": "Séance 115",
               "titre": "Les cristaux dans les roches",
-              "modalite": "Cours magistral",
-              "activites": [
-                "Activité 1 : Distinguer les échelles d’organisation",
-                "Activité 2 : La nature, architecte des cristaux"
-              ],
-              "capacites": [
-                "Relier l’organisation minérale de la maille à la roche",
-                "Observer, comparer et manipuler afin de comprendre l’organisation minérale en fonction de la vitesse de refroidissement"
-              ],
-              "supports": [
-                "Document du livre sur les échelles d’organisation du vivant à compléter",
-                "Échantillons de basalte et de gabbro"
-              ],
               "documents": []
             },
             {
               "code": "Séance 116",
               "titre": "Les cristaux dans le monde vivant",
-              "modalite": "",
-              "activites": [
-                "Démarche d’investigation sur les calculs rénaux"
-              ],
-              "capacites": [
-                "Comprendre l’organisation d’un cristal et son impact sur la santé humaine"
-              ],
-              "supports": [
-                "Activité sur la découverte d’un cristal dans le monde vivant"
-              ],
               "documents": [
                 {
                   "label": "Séance 116 (PDF)",
@@ -171,31 +104,17 @@
           "numero": "Chapitre 2",
           "titre": "La cellule, une structure complexe",
           "couleur": "#0f766e",
-          "couleurSoft": "#f0fdfa",
-          "couleurBordure": "#99f6e4",
           "coursPdf": [
             {
               "label": "Cours complet — Chapitre 2 (PDF)",
               "url": "https://drive.google.com/file/d/1m4chTuTQuRx_WEaeLQR-vgKqFxPxksMS/view?usp=drivesdk",
-              "visible": true
+              "visible": false
             }
           ],
           "seances": [
             {
               "code": "Séance 121",
               "titre": "La théorie cellulaire",
-              "modalite": "",
-              "activites": [
-                "Activité : comprendre les difficultés rencontrées par les pionniers de l’observation cellulaire"
-              ],
-              "capacites": [
-                "Manipuler afin de réaliser une coupe de tige de sureau",
-                "Observer en utilisant divers dispositifs (Loupe binoculaire/microscope optique)"
-              ],
-              "supports": [
-                "Sureau",
-                "Loupe binoculaire et microscope"
-              ],
               "documents": [
                 {
                   "label": "Documents Séance 121 (PDF)",
@@ -207,18 +126,6 @@
             {
               "code": "Séance 122",
               "titre": "Voir au microscope, jusqu’où ?",
-              "modalite": "",
-              "activites": [
-                "Activité 1 : Le top des microscopes",
-                "Activité 2 : Voir le contenu des cellules"
-              ],
-              "capacites": [
-                "Extraire et organiser des informations à partir de micrographies, textes et documents du livre"
-              ],
-              "supports": [
-                "Documents du livre sur MEB et MET",
-                "Définition des échelles du vivant à partir de documents du livre"
-              ],
               "documents": [
                 {
                   "label": "Microscopie Séance 122 (PDF)",
@@ -228,28 +135,18 @@
                 {
                   "label": "Livre p.58-59 (PDF)",
                   "url": "https://drive.google.com/file/d/1H5akvERxwUTmLqilykWok_qLvc1WwR3Q/view?usp=drivesdk",
-                  "visible": true
+                  "visible": false
                 }
               ]
             },
             {
               "code": "Séance 123",
               "titre": "La membrane plasmique des cellules",
-              "modalite": "",
-              "activites": [],
-              "capacites": [
-                "Pratiquer une démarche d’investigation"
-              ],
-              "supports": [
-                "Levure",
-                "Coloration au bleu de méthylène",
-                "Microscope"
-              ],
               "documents": [
                 {
                   "label": "TP Séance 123 (PDF)",
                   "url": "https://drive.google.com/file/d/13igHHmezHNH5M38t9x2FhhG4Ojpr_NXP/view?usp=drivesdk",
-                  "visible": true
+                  "visible": false
                 }
               ]
             }
@@ -267,67 +164,33 @@
           "numero": "Chapitre 1",
           "titre": "L'énergie reçue par la Terre",
           "couleur": "#b45309",
-          "couleurSoft": "#fffbeb",
-          "couleurBordure": "#fde68a",
           "coursPdf": [],
           "seances": [
             {
               "code": "Séance 211",
               "titre": "Effet de serre et avenir climatique terrestre",
-              "modalite": "",
-              "activites": [
-                "Tâche complexe en binôme"
-              ],
-              "capacites": [],
-              "supports": [
-                "Mesures de CO2 dans les glaces de l'Antarctique",
-                "Albédo et fonte des glaces",
-                "Solubilité du CO2 et du méthane",
-                "Incendies au Brésil"
-              ],
               "documents": [
                 {
                   "label": "Séance 211 (PDF)",
                   "url": "https://drive.google.com/file/d/1X2r1mMep_B5NYdipp07z7o95E4VSfGlZ/view?usp=drivesdk",
-                  "visible": true
+                  "visible": false
                 }
               ]
             },
             {
               "code": "Séance 212",
               "titre": "La répartition de l’énergie solaire sur Terre",
-              "modalite": "",
-              "activites": [
-                "Activité 1 : La puissance radiative reçue par une surface",
-                "Activité 2 : La variation de l’énergie reçue au cours de la journée"
-              ],
-              "capacites": [],
-              "supports": [
-                "Modélisation angle d'incidence",
-                "Évolution puissance solaire et température à Bernay"
-              ],
               "documents": [
                 {
                   "label": "Séance 212 (PDF)",
                   "url": "https://drive.google.com/file/d/1asGQqnPWclb26tlnkjYr87-Uo3vdOP4g/view?usp=drivesdk",
-                  "visible": true
+                  "visible": false
                 }
               ]
             }
           ]
-        },
-        {
-          "id": "chap-2-2",
-          "numero": "Chapitre 2",
-          "titre": "La conversion de l'énergie solaire par les plantes",
-          "couleur": "#6d28d9",
-          "couleurSoft": "#f5f3ff",
-          "couleurBordure": "#ddd6fe",
-          "coursPdf": [],
-          "seances": []
         }
       ]
     }
-  ],
-  "visibilite": {}
+  ]
 }
