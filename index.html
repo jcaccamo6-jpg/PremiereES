@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1re — Enseignement Scientifique | Joris Caccamo</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --chap-color: #1d4ed8;
+      --chap-soft: #eff6ff;
+      --chap-border: #bfdbfe;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1d4ed8 100%);
+      color: #fff;
+      padding: 1.6rem 1.25rem;
+      border-bottom: 4px solid #3b82f6;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .header-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-img {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+      border: 3px solid #fff;
+      flex-shrink: 0;
+    }
+
+    .prof-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .prof-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      color: #fff;
+    }
+
+    header h1 {
+      margin: 0 0 0.2rem;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 800;
+    }
+
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .btn-pilotage {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.52rem 0.9rem;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .btn-pilotage:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .toolbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filtres {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .btn-filtre {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-filtre.actif {
+      background: var(--btn-color, #1d4ed8);
+      color: #fff;
+      border-color: var(--btn-color, #1d4ed8);
+    }
+
+    .search-box {
+      padding: 0.48rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      min-width: 230px;
+    }
+
+    main {
+      padding: 1.8rem 1.25rem 3.5rem;
+    }
+
+    .theme-bloc {
+      margin-bottom: 2.5rem;
+    }
+
+    .theme-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .theme-badge {
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.28rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .theme-header h2 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 800;
+    }
+
+    .chapitre-bloc {
+      margin-bottom: 2rem;
+      background: #f8fafc;
+      border: 1px solid var(--chap-border, var(--border));
+      border-top: 4px solid var(--chap-color, #1d4ed8);
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+
+    .chapitre-titre {
+      margin: 0 0 1rem;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--chap-color, #1d4ed8);
+    }
+
+    .case-cours-chapitre {
+      background: var(--chap-soft, #eff6ff);
+      border: 1px solid var(--chap-border, #bfdbfe);
+      border-left: 5px solid var(--chap-color, #1d4ed8);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .case-cours-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--chap-color, #1d4ed8);
+    }
+
+    .case-cours-titre {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .cours-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-cours-chapitre {
+      display: inline-flex;
+      align-items: center;
+      background: var(--chap-color, #1d4ed8);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.48rem 0.85rem;
+      border-radius: 8px;
+    }
+
+    .badge-bloque {
+      display: inline-flex;
+      align-items: center;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .cours-vide {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .grille-seances {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 1rem;
+    }
+
+    .carte-seance {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .seance-header-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .code-seance {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--chap-color, #1d4ed8);
+      background: var(--chap-soft, #eff6ff);
+      border: 1px solid var(--chap-border, #bfdbfe);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .badge-modalite {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #7c2d12;
+      background: #ffedd5;
+      border: 1px solid #fed7aa;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .carte-seance h4 {
+      margin: 0.5rem 0 0.65rem;
+      font-size: 1.03rem;
+    }
+
+    .activites-liste {
+      margin: 0 0 0.75rem;
+      padding-left: 1.1rem;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    details {
+      border-top: 1px solid var(--border);
+      padding-top: 0.55rem;
+      margin-top: 0.45rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .docs-zone {
+      margin-top: 0.95rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .btn-seance {
+      display: inline-flex;
+      align-items: center;
+      background: #0f172a;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.42rem 0.75rem;
+      border-radius: 8px;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 1.2rem;
+      font-size: 0.88rem;
+      border-top: 3px solid #1d4ed8;
+    }
+
+    .footer-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .footer-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-grid">
+      <div class="brand-box">
+        <img src="assets/logo.png" alt="Logo Joris Caccamo — Professeur SVT" class="logo-img" />
+        <div>
+          <div class="prof-meta">
+            <span class="prof-pill" id="prof-nom">Joris Caccamo</span>
+            <span class="prof-pill" id="prof-etablissement">Lycée — Saint-Étienne (Académie de Lyon)</span>
+          </div>
+          <h1 id="titre-site">1re — Enseignement Scientifique</h1>
+          <p id="sous-titre">Supports de cours, séances, activités, vidéos et fiches méthodes</p>
+        </div>
+      </div>
+      <div>
+        <a href="pilotage.html" class="btn-pilotage">🔒 Gestion des PDF (Prof)</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div class="filtres" id="filtres"></div>
+      <input type="search" id="recherche" class="search-box" placeholder="Rechercher une notion, séance..." />
+    </div>
+  </div>
+
+  <main class="container">
+    <div id="contenu"></div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="Logo" class="footer-logo" />
+        <div>
+          <strong id="footer-prof">Joris Caccamo</strong> — <span id="footer-etab">Lycée — Saint-Étienne (Académie de Lyon)</span>
+        </div>
+      </div>
+      <div>1re Enseignement Scientifique · <a href="pilotage.html" style="color:#93c5fd;text-decoration:none;">Gestion des accès PDF</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const DONNEES_PAR_DEFAUT = {
+      professeur: "Joris Caccamo",
+      etablissement: "Lycée — Saint-Étienne (Académie de Lyon)",
+      titreSite: "1re — Enseignement Scientifique",
+      sousTitre: "Supports de cours, séances, activités, vidéos et fiches méthodes",
+      themes: [
+        {
+          id: "theme-1",
+          numero: "Thème 1",
+          titre: "Une longue histoire de la matière",
+          chapitres: [
+            {
+              id: "chap-1-1",
+              numero: "Chapitre 1",
+              titre: "La matière qui nous entoure",
+              couleur: "#1d4ed8",
+              couleurSoft: "#eff6ff",
+              couleurBordure: "#bfdbfe",
+              coursPdf: [
+                {
+                  label: "Cours complet — Chapitre 1 (PDF)",
+                  url: "https://drive.google.com/file/d/1Qn0T5CpprfgwpbuK7jRjHzsgyF8G1rtV/view?usp=drivesdk",
+                  visible: true
+                }
+              ],
+              seances: [
+                {
+                  code: "Séance 111",
+                  titre: "Les éléments chimiques terrestres et leur origine",
+                  modalite: "",
+                  activites: [],
+                  capacites: ["Analyser et produire des représentations graphiques"],
+                  supports: [
+                    "Diagramme de répartition des éléments chimiques dans l’Univers",
+                    "Tableau de répartition des éléments chimiques dans un organisme vivant"
+                  ],
+                  documents: [
+                    { label: "Séance 111 (PDF)", url: "https://drive.google.com/file/d/1-D2Q52u192KDWXGhsHPsdrRVVMct8vEy/view?usp=drivesdk", visible: true }
+                  ]
+                },
+                {
+                  code: "Séance 112",
+                  titre: "La matière qui compose la vie",
+                  modalite: "",
+                  activites: [],
+                  capacites: ["Observation et comparaison de molécules", "Comprendre une expérience historique", "Avoir un regard critique"],
+                  supports: ["Molécules minérale et organique", "Expérience de Miller", "Article de National Geographic"],
+                  documents: [
+                    { label: "Séance 112 (PDF)", url: "https://drive.google.com/file/d/1JytdIttKve1Zy8uP_uqeHeo36XWK15OL/view?usp=drivesdk", visible: true },
+                    { label: "Article National Geographic (PDF)", url: "https://drive.google.com/file/d/1WtbnFi--ML59bHfZv-G1y87mL0CSR8jK/view?usp=drivesdk", visible: true }
+                  ]
+                },
+                {
+                  code: "Séance 113",
+                  titre: "La vie sur Terre, une exception",
+                  modalite: "",
+                  activites: [],
+                  capacites: ["Formaliser mathématiquement un problème biologique", "Extraire des informations de documents", "Avoir un regard critique"],
+                  supports: ["Équation de Drake", "Documents liés à la place de la Terre et aux conditions de la vie", "Paradoxe de Fermi"],
+                  documents: [
+                    { label: "Séance 113 (PDF)", url: "https://drive.google.com/file/d/134XUBkW8b1sczpQAVEJmnnsr8A-3OdBg/view?usp=drivesdk", visible: true }
+                  ]
+                },
+                {
+                  code: "Séance 114",
+                  titre: "Le rapport de notre civilisation à l’énergie",
+                  modalite: "",
+                  activites: [],
+                  capacites: ["Comprendre les enjeux de la transition énergétique"],
+                  supports: ["Échelle de Kardashev", "Calcul du niveau d’énergie d’une civilisation et capacité d’utilisation de l’énergie solaire"],
+                  documents: [
+                    { label: "Séance 114 (PDF)", url: "https://drive.google.com/file/d/1l34XQ5QHn9YVmq2PEqFYY2CjUHv9uGEa/view?usp=drivesdk", visible: true },
+                    { label: "Diaporama (PPTX)", url: "https://drive.google.com/file/d/1_m75tsTNXd9O-g2y4jKzsX_3AR_QGuf8/view?usp=drivesdk", visible: true },
+                    { label: "Vidéo Kardashev (MP4)", url: "https://drive.google.com/file/d/1-NHVqI-oTIQUyk3oGrL4AsniT3eKQSo4/view?usp=drivesdk", visible: true }
+                  ]
+                },
+                {
+                  code: "Séance 115",
+                  titre: "Les cristaux dans les roches",
+                  modalite: "Cours magistral",
+                  activites: ["Activité 1 : Distinguer les échelles d’organisation", "Activité 2 : La nature, architecte des cristaux"],
+                  capacites: ["Relier l’organisation minérale de la maille à la roche", "Observer, comparer et manipuler afin de comprendre l’organisation minérale en fonction de la vitesse de refroidissement"],
+                  supports: ["Document du livre sur les échelles d’organisation du vivant à compléter", "Échantillons de basalte et de gabbro"],
+                  documents: []
+                },
+                {
+                  code: "Séance 116",
+                  titre: "Les cristaux dans le monde vivant",
+                  modalite: "",
+                  activites: ["Démarche d’investigation sur les calculs rénaux"],
+                  capacites: ["Comprendre l’organisation d’un cristal et son impact sur la santé humaine"],
+                  supports: ["Activité sur la découverte d’un cristal dans le monde vivant"],
+                  documents: [
+                    { label: "Séance 116 (PDF)", url: "https://drive.google.com/file/d/1Zt7dz6yeJULxaXxLqg4rzht5s6DFV3vN/view?usp=drivesdk", visible: true }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "chap-1-2",
+              numero: "Chapitre 2",
+              titre: "La cellule, une structure complexe",
+              couleur: "#0f766e",
+              couleurSoft: "#f0fdfa",
+              couleurBordure: "#99f6e4",
+              coursPdf: [
+                {
+                  label: "Cours complet — Chapitre 2 (PDF)",
+                  url: "https://drive.google.com/file/d/1m4chTuTQuRx_WEaeLQR-vgKqFxPxksMS/view?usp=drivesdk",
+                  visible: true
+                }
+              ],
+              seances: [
+                {
+                  code: "Séance 121",
+                  titre: "La théorie cellulaire",
+                  modalite: "",
+                  activites: ["Activité : comprendre les difficultés rencontrées par les pionniers de l’observation cellulaire"],
+                  capacites: ["Manipuler afin de réaliser une coupe de tige de sureau", "Observer en utilisant divers dispositifs (Loupe binoculaire/microscope optique)"],
+                  supports: ["Sureau", "Loupe binoculaire et microscope"],
+                  documents: [
+                    { label: "Documents Séance 121 (PDF)", url: "https://drive.google.com/file/d/1YT6I9RYbMILUGYlu2WinjcNBTzOnOtFz/view?usp=drivesdk", visible: true }
+                  ]
+                },
+                {
+                  code: "Séance 122",
+                  titre: "Voir au microscope, jusqu’où ?",
+                  modalite: "",
+                  activites: ["Activité 1 : Le top des microscopes", "Activité 2 : Voir le contenu des cellules"],
+                  capacites: ["Extraire et organiser des informations à partir de micrographies, textes et documents du livre"],
+                  supports: ["Documents du livre sur MEB et MET", "Définition des échelles du vivant à partir de documents du livre"],
+                  documents: [
+                    { label: "Microscopie Séance 122 (PDF)", url: "https://drive.google.com/file/d/1pKOC7af-MaGVymSFHrjMnGIh5U8bk-P5/view?usp=drivesdk", visible: true },
+                    { label: "Livre p.58-59 (PDF)", url: "https://drive.google.com/file/d/1H5akvERxwUTmLqilykWok_qLvc1WwR3Q/view?usp=drivesdk", visible: true }
+                  ]
+                },
+                {
+                  code: "Séance 123",
+                  titre: "La membrane plasmique des cellules",
+                  modalite: "",
+                  activites: [],
+                  capacites: ["Pratiquer une démarche d’investigation"],
+                  supports: ["Levure", "Coloration au bleu de méthylène", "Microscope"],
+                  documents: [
+                    { label: "TP Séance 123 (PDF)", url: "https://drive.google.com/file/d/13igHHmezHNH5M38t9x2FhhG4Ojpr_NXP/view?usp=drivesdk", visible: true }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "theme-2",
+          numero: "Thème 2",
+          titre: "Le Soleil, notre source d'énergie",
+          chapitres: [
+            {
+              id: "chap-2-1",
+              numero: "Chapitre 1",
+              titre: "L'énergie reçue par la Terre",
+              couleur: "#b45309",
+              couleurSoft: "#fffbeb",
+              couleurBordure: "#fde68a",
+              coursPdf: [],
+              seances: [
+                {
+                  code: "Séance 211",
+                  titre: "Effet de serre et avenir climatique terrestre",
+                  modalite: "",
+                  activites: ["Tâche complexe en binôme"],
+                  capacites: [],
+                  supports: ["Mesures de CO2 dans les glaces de l'Antarctique", "Albédo et fonte des glaces", "Solubilité du CO2 et du méthane", "Incendies au Brésil"],
+                  documents: [
+                    { label: "Séance 211 (PDF)", url: "https://drive.google.com/file/d/1X2r1mMep_B5NYdipp07z7o95E4VSfGlZ/view?usp=drivesdk", visible: true }
+                  ]
+                },
+                {
+                  code: "Séance 212",
+                  titre: "La répartition de l’énergie solaire sur Terre",
+                  modalite: "",
+                  activites: ["Activité 1 : La puissance radiative reçue par une surface", "Activité 2 : La variation de l’énergie reçue au cours de la journée"],
+                  capacites: [],
+                  supports: ["Modélisation angle d'incidence", "Évolution puissance solaire et température à Bernay"],
+                  documents: [
+                    { label: "Séance 212 (PDF)", url: "https://drive.google.com/file/d/1asGQqnPWclb26tlnkjYr87-Uo3vdOP4g/view?usp=drivesdk", visible: true }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "chap-2-2",
+              numero: "Chapitre 2",
+              titre: "La conversion de l'énergie solaire par les plantes",
+              couleur: "#6d28d9",
+              couleurSoft: "#f5f3ff",
+              couleurBordure: "#ddd6fe",
+              coursPdf: [],
+              seances: []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+const STORAGE_KEY = "1es_visibilite_pdf_v1";
+let data = DONNEES_PAR_DEFAUT;
+let chapitreActif = "tous";
+let termeRecherche = "";
+
+function chargerOverridesLocaux() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch (e) {
+    return {};
+  }
+}
+
+function estDocumentVisible(docKey, itemObj, overrides) {
+  if (Object.prototype.hasOwnProperty.call(overrides, docKey)) return Boolean(overrides[docKey]);
+  if (Object.prototype.hasOwnProperty.call(itemObj, "visible")) return Boolean(itemObj.visible);
+  return true;
+}
+
+function rendreFiltres() {
+  const zone = document.getElementById("filtres");
+  zone.innerHTML = "";
+  const items = [{ id: "tous", label: "Tout le programme", couleur: "#0f172a" }];
+
+  data.themes.forEach(t => {
+    t.chapitres.forEach(c => {
+      items.push({
+        id: c.id,
+        label: `${t.numero} · ${c.numero} : ${c.titre}`,
+        couleur: c.couleur || "#1d4ed8"
+      });
+    });
+  });
+
+  items.forEach(item => {
+    const btn = document.createElement("button");
+    btn.className = "btn-filtre" + (item.id === chapitreActif ? " actif" : "");
+    btn.textContent = item.label;
+    btn.style.setProperty("--btn-color", item.couleur);
+    btn.onclick = () => {
+      chapitreActif = item.id;
+      rendreFiltres();
+      rendreContenu();
+    };
+    zone.appendChild(btn);
+  });
+}
+
+function rendreContenu() {
+  const main = document.getElementById("contenu");
+  main.innerHTML = "";
+  const q = termeRecherche.trim().toLowerCase();
+  const overrides = chargerOverridesLocaux();
+  let total = 0;
+
+  data.themes.forEach(theme => {
+    const themeDiv = document.createElement("section");
+    themeDiv.className = "theme-bloc";
+    let aDuContenu = false;
+
+    theme.chapitres.forEach(chap => {
+      if (chapitreActif !== "tous" && chap.id !== chapitreActif) return;
+
+      const coursMatch = !q || (chap.coursPdf || []).some(p => p.label.toLowerCase().includes(q)) ||
+        `${chap.numero} ${chap.titre}`.toLowerCase().includes(q);
+
+      const seancesFiltrees = (chap.seances || []).filter(s => {
+        if (!q) return true;
+        const texte = [
+          s.code, s.titre, s.modalite || "",
+          ...(s.activites || []),
+          ...(s.capacites || []),
+          ...(s.supports || []),
+          ...(s.documents || []).map(d => d.label)
+        ].join(" ").toLowerCase();
+        return texte.includes(q);
+      });
+
+      if (q && !coursMatch && seancesFiltrees.length === 0) return;
+
+      aDuContenu = true;
+      total += seancesFiltrees.length + ((chap.coursPdf && chap.coursPdf.length) ? 1 : 0);
+
+      const chapDiv = document.createElement("div");
+      chapDiv.className = "chapitre-bloc";
+      chapDiv.style.setProperty("--chap-color", chap.couleur || "#1d4ed8");
+      chapDiv.style.setProperty("--chap-soft", chap.couleurSoft || "#eff6ff");
+      chapDiv.style.setProperty("--chap-border", chap.couleurBordure || "#bfdbfe");
+
+      chapDiv.innerHTML = `<h3 class="chapitre-titre">${chap.numero} : ${chap.titre}</h3>`;
+
+      const pdfsCours = (chap.coursPdf || []).filter(p => p.url);
+      const coursBtnsHTML = pdfsCours.length
+        ? `<div class="cours-btns">${pdfsCours.map((p, idx) => {
+            const visible = estDocumentVisible(`cours::${chap.id}::${idx}`, p, overrides);
+            return visible
+              ? `<a class="btn-cours-chapitre" href="${p.url}" target="_blank" rel="noopener noreferrer">📘 ${p.label}</a>`
+              : `<span class="badge-bloque">🔒 ${p.label} (non vu en classe)</span>`;
+          }).join("")}</div>`
+        : `<span class="cours-vide">PDF de cours du chapitre à venir</span>`;
+
+      const caseCours = document.createElement("div");
+      caseCours.className = "case-cours-chapitre";
+      caseCours.innerHTML = `
+        <div>
+          <div class="case-cours-label">Cours du chapitre</div>
+          <div class="case-cours-titre">${chap.numero} — ${chap.titre}</div>
+        </div>
+        ${coursBtnsHTML}
+      `;
+      chapDiv.appendChild(caseCours);
+
+      if (seancesFiltrees.length > 0) {
+        const grille = document.createElement("div");
+        grille.className = "grille-seances";
+
+        seancesFiltrees.forEach((s, sIdx) => {
+          const carte = document.createElement("article");
+          carte.className = "carte-seance";
+
+          const modaliteHTML = s.modalite ? `<span class="badge-modalite">${s.modalite}</span>` : "";
+          const activitesHTML = s.activites?.length
+            ? `<ul class="activites-liste">${s.activites.map(a => `<li>${a}</li>`).join("")}</ul>`
+            : "";
+
+          const docsAvecUrl = (s.documents || []).filter(d => d.url);
+          const docsHTML = docsAvecUrl.length
+            ? docsAvecUrl.map((d, dIdx) => {
+                const visible = estDocumentVisible(`seance::${chap.id}::${s.code || sIdx}::${dIdx}`, d, overrides);
+                return visible
+                  ? `<a class="btn-seance" href="${d.url}" target="_blank" rel="noopener noreferrer">📄 ${d.label}</a>`
+                  : `<span class="badge-bloque">🔒 ${d.label} (non vu)</span>`;
+              }).join("")
+            : `<span class="cours-vide">Document de séance à venir</span>`;
+
+          carte.innerHTML = `
+            <div>
+              <div class="seance-header-tags">
+                <span class="code-seance">${s.code}</span>
+                ${modaliteHTML}
+              </div>
+              <h4>${s.titre}</h4>
+              ${activitesHTML}
+              <details>
+                <summary>Capacités & supports</summary>
+                ${s.capacites?.length ? `<p><strong>Capacités :</strong></p><ul>${s.capacites.map(c => `<li>${c}</li>`).join("")}</ul>` : ""}
+                ${s.supports?.length ? `<p><strong>Supports :</strong></p><ul>${s.supports.map(sup => `<li>${sup}</li>`).join("")}</ul>` : ""}
+              </details>
+            </div>
+            <div class="docs-zone">${docsHTML}</div>
+          `;
+          grille.appendChild(carte);
+        });
+
+        chapDiv.appendChild(grille);
+      } else if (!q) {
+        chapDiv.insertAdjacentHTML("beforeend", `<p class="cours-vide">Aucune séance ajoutée pour ce chapitre pour le moment.</p>`);
+      }
+
+      themeDiv.appendChild(chapDiv);
+    });
+
+    if (aDuContenu) {
+      themeDiv.insertAdjacentHTML(
+        "afterbegin",
+        `<div class="theme-header">
+          <span class="theme-badge">${theme.numero}</span>
+          <h2>${theme.titre}</h2>
+        </div>`
+      );
+      main.appendChild(themeDiv);
+    }
+  });
+
+  if (total === 0) {
+    main.innerHTML = `<p style="text-align:center;color:#475569;padding:2rem;">Aucune séance ou cours ne correspond à ta recherche.</p>`;
+  }
+}
+
+document.getElementById("recherche").addEventListener("input", (e) => {
+  termeRecherche = e.target.value;
+  rendreContenu();
+});
+
+rendreFiltres();
+rendreContenu();
+  </script>
+</body>
+</html>
