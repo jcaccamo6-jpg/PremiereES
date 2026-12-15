@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1re — Enseignement Scientifique | Joris Caccamo</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --chap-color: #1d4ed8;
+      --chap-soft: #eff6ff;
+      --chap-border: #bfdbfe;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1d4ed8 100%);
+      color: #fff;
+      padding: 1.75rem 1.25rem;
+      border-bottom: 4px solid #3b82f6;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .header-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-img {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+    }
+
+    .prof-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .prof-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      color: #f8fafc;
+    }
+
+    header h1 {
+      margin: 0 0 0.25rem;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+
+    .btn-pilotage {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.55rem 0.95rem;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-pilotage:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .toolbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filtres {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .btn-filtre {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-filtre:hover {
+      border-color: var(--btn-color, #1d4ed8);
+      color: var(--btn-color, #1d4ed8);
+    }
+
+    .btn-filtre.actif {
+      background: var(--btn-color, #1d4ed8);
+      color: #fff;
+      border-color: var(--btn-color, #1d4ed8);
+    }
+
+    .search-box {
+      padding: 0.48rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      min-width: 240px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    main {
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    .theme-bloc {
+      margin-bottom: 2.75rem;
+    }
+
+    .theme-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .theme-badge {
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    .theme-header h2 {
+      margin: 0;
+      font-size: 1.42rem;
+      font-weight: 800;
+    }
+
+    .chapitre-bloc {
+      margin-bottom: 2.2rem;
+      background: #f8fafc;
+      border: 1px solid var(--chap-border, var(--border));
+      border-top: 4px solid var(--chap-color, #1d4ed8);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .chapitre-titre {
+      margin: 0 0 1rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--chap-color, #1d4ed8);
+    }
+
+    .case-cours-chapitre {
+      background: var(--chap-soft, #eff6ff);
+      border: 1px solid var(--chap-border, #bfdbfe);
+      border-left: 5px solid var(--chap-color, #1d4ed8);
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .case-cours-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--chap-color, #1d4ed8);
+      margin-bottom: 0.15rem;
+    }
+
+    .case-cours-titre {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .cours-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-cours-chapitre {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--chap-color, #1d4ed8);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-cours-chapitre:hover {
+      opacity: 0.9;
+    }
+
+    .badge-bloque {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .cours-vide {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .grille-seances {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .carte-seance {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .seance-header-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .code-seance {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--chap-color, #1d4ed8);
+      background: var(--chap-soft, #eff6ff);
+      border: 1px solid var(--chap-border, #bfdbfe);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .badge-modalite {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #7c2d12;
+      background: #ffedd5;
+      border: 1px solid #fed7aa;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .carte-seance h4 {
+      margin: 0.55rem 0 0.7rem;
+      font-size: 1.04rem;
+      line-height: 1.35;
+    }
+
+    .activites-liste {
+      margin: 0 0 0.8rem;
+      padding-left: 1.1rem;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    details {
+      border-top: 1px solid var(--border);
+      padding-top: 0.6rem;
+      margin-top: 0.5rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .docs-zone {
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .btn-seance {
+      display: inline-flex;
+      align-items: center;
+      background: #0f172a;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.44rem 0.78rem;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-seance:hover {
+      background: var(--chap-color, #1d4ed8);
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 1.25rem;
+      font-size: 0.88rem;
+      border-top: 3px solid #1d4ed8;
+    }
+
+    .footer-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .footer-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .erreur {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-grid">
+      <div class="brand-box">
+        <img src="assets/logo.png" alt="Logo Joris Caccamo — Professeur SVT" class="logo-img" />
+        <div>
+          <div class="prof-meta">
+            <span class="prof-pill" id="prof-nom">Joris Caccamo</span>
+            <span class="prof-pill" id="prof-etablissement">Lycée — Saint
