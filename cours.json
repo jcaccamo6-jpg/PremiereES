@@ -1,6 +1,6 @@
 {
   "professeur": "Joris Caccamo",
-  "etablissement": "Lycée Honoré d'Urfé — Saint-Étienne (Académie de Lyon)",
+  "etablissement": "Lycée — Saint-Étienne (Académie de Lyon)",
   "titreSite": "1re — Enseignement Scientifique",
   "sousTitre": "Supports de cours, séances, activités, vidéos et fiches méthodes",
   "themes": [
@@ -26,6 +26,7 @@
             {
               "code": "Séance 111",
               "titre": "Les éléments chimiques terrestres et leur origine",
+              "modalite": "",
               "activites": [],
               "capacites": [
                 "Analyser et produire des représentations graphiques"
@@ -44,6 +45,7 @@
             {
               "code": "Séance 112",
               "titre": "La matière qui compose la vie",
+              "modalite": "",
               "activites": [],
               "capacites": [
                 "Observation et comparaison de molécules",
@@ -69,6 +71,7 @@
             {
               "code": "Séance 113",
               "titre": "La vie sur Terre, une exception",
+              "modalite": "",
               "activites": [],
               "capacites": [
                 "Formaliser mathématiquement un problème biologique",
@@ -90,6 +93,7 @@
             {
               "code": "Séance 114",
               "titre": "Le rapport de notre civilisation à l’énergie",
+              "modalite": "",
               "activites": [],
               "capacites": [
                 "Comprendre les enjeux de la transition énergétique"
@@ -116,6 +120,7 @@
             {
               "code": "Séance 115",
               "titre": "Les cristaux dans les roches",
+              "modalite": "Cours magistral",
               "activites": [
                 "Activité 1 : Distinguer les échelles d’organisation",
                 "Activité 2 : La nature, architecte des cristaux"
@@ -133,6 +138,7 @@
             {
               "code": "Séance 116",
               "titre": "Les cristaux dans le monde vivant",
+              "modalite": "",
               "activites": [
                 "Démarche d’investigation sur les calculs rénaux"
               ],
@@ -142,7 +148,12 @@
               "supports": [
                 "Activité sur la découverte d’un cristal dans le monde vivant"
               ],
-              "documents": []
+              "documents": [
+                {
+                  "label": "Séance 116 (PDF)",
+                  "url": "https://drive.google.com/file/d/1Zt7dz6yeJULxaXxLqg4rzht5s6DFV3vN/view?usp=drivesdk"
+                }
+              ]
             }
           ]
         },
@@ -163,6 +174,7 @@
             {
               "code": "Séance 121",
               "titre": "La théorie cellulaire",
+              "modalite": "",
               "activites": [
                 "Activité : comprendre les difficultés rencontrées par les pionniers de l’observation cellulaire"
               ],
@@ -184,6 +196,7 @@
             {
               "code": "Séance 122",
               "titre": "Voir au microscope, jusqu’où ?",
+              "modalite": "",
               "activites": [
                 "Activité 1 : Le top des microscopes",
                 "Activité 2 : Voir le contenu des cellules"
@@ -209,6 +222,7 @@
             {
               "code": "Séance 123",
               "titre": "La membrane plasmique des cellules",
+              "modalite": "",
               "activites": [],
               "capacites": [
                 "Pratiquer une démarche d’investigation"
@@ -246,6 +260,7 @@
             {
               "code": "Séance 211",
               "titre": "Effet de serre et avenir climatique terrestre",
+              "modalite": "",
               "activites": [
                 "Tâche complexe en binôme"
               ],
@@ -266,6 +281,7 @@
             {
               "code": "Séance 212",
               "titre": "La répartition de l’énergie solaire sur Terre",
+              "modalite": "",
               "activites": [
                 "Activité 1 : La puissance radiative reçue par une surface",
                 "Activité 2 : La variation de l’énergie reçue au cours de la journée"
