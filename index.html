@@ -13,15 +13,13 @@
       --border: #e2e8f0;
       --primary: #1d4ed8;
       --primary-soft: #eff6ff;
-      --accent: #0f766e;
-      --accent-soft: #f0fdfa;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
@@ -30,7 +28,7 @@
     header {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #fff;
-      padding: 2.5rem 1.25rem 2rem;
+      padding: 2.2rem 1.25rem 1.8rem;
     }
 
     .container {
@@ -39,26 +37,23 @@
     }
 
     header h1 {
-      margin: 0 0 0.4rem;
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
     }
 
     header p {
       margin: 0;
       color: #cbd5e1;
-      font-size: 1rem;
     }
 
     .toolbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 1rem 1.25rem;
+      padding: 0.9rem 1.25rem;
       position: sticky;
       top: 0;
       z-index: 10;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
 
     .toolbar-inner {
@@ -81,17 +76,11 @@
       border: 1px solid var(--border);
       background: #f8fafc;
       color: var(--text);
-      padding: 0.45rem 0.9rem;
+      padding: 0.42rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-filtre:hover {
-      border-color: var(--primary);
-      color: var(--primary);
     }
 
     .btn-filtre.actif {
@@ -101,17 +90,11 @@
     }
 
     .search-box {
-      padding: 0.5rem 0.9rem;
+      padding: 0.48rem 0.85rem;
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.9rem;
-      min-width: 240px;
-      outline: none;
-    }
-
-    .search-box:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+      min-width: 230px;
     }
 
     main {
@@ -119,43 +102,36 @@
     }
 
     .theme-bloc {
-      margin-bottom: 2.75rem;
+      margin-bottom: 2.5rem;
     }
 
     .theme-header {
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.1rem;
     }
 
     .theme-badge {
       background: var(--primary);
       color: #fff;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.3rem 0.75rem;
+      padding: 0.3rem 0.7rem;
       border-radius: 6px;
     }
 
     .theme-header h2 {
       margin: 0;
-      font-size: 1.45rem;
-      font-weight: 700;
-    }
-
-    .chapitre-bloc {
-      margin-bottom: 2rem;
+      font-size: 1.4rem;
     }
 
     .chapitre-titre {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      color: #1e293b;
-      margin: 0 0 1rem;
-      padding: 0.65rem 1rem;
+      margin: 1.25rem 0 0.9rem;
+      padding: 0.6rem 1rem;
       background: #e2e8f0;
       border-left: 4px solid var(--primary);
       border-radius: 0 8px 8px 0;
@@ -163,35 +139,22 @@
 
     .grille-seances {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1.1rem;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
     }
 
     .carte-seance {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.2rem;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .carte-seance:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.07);
-    }
-
-    .seance-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.5rem;
     }
 
     .code-seance {
+      display: inline-block;
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--primary);
@@ -201,25 +164,20 @@
     }
 
     .carte-seance h3 {
-      margin: 0.25rem 0 0.75rem;
-      font-size: 1.08rem;
-      line-height: 1.35;
+      margin: 0.45rem 0 0.7rem;
+      font-size: 1.05rem;
     }
 
     .activites-liste {
-      margin: 0 0 0.85rem;
+      margin: 0 0 0.8rem;
       padding-left: 1.1rem;
       font-size: 0.88rem;
       color: #334155;
     }
 
-    .activites-liste li {
-      margin-bottom: 0.25rem;
-    }
-
     details {
       border-top: 1px solid var(--border);
-      padding-top: 0.65rem;
+      padding-top: 0.6rem;
       margin-top: 0.5rem;
       font-size: 0.84rem;
       color: var(--muted);
@@ -229,51 +187,36 @@
       cursor: pointer;
       font-weight: 600;
       color: #334155;
-      user-select: none;
-    }
-
-    details ul {
-      margin: 0.45rem 0 0.5rem;
-      padding-left: 1.15rem;
     }
 
     .docs-zone {
       margin-top: 1rem;
-      padding-top: 0.85rem;
+      padding-top: 0.8rem;
       border-top: 1px dashed var(--border);
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .btn-pdf {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
       background: var(--primary);
       color: #fff;
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      padding: 0.48rem 0.85rem;
+      padding: 0.45rem 0.8rem;
       border-radius: 8px;
-      transition: background 0.15s ease;
     }
 
-    .btn-pdf:hover {
-      background: #1e40af;
-    }
-
-    .btn-pdf.indispo {
-      background: #e2e8f0;
-      color: #64748b;
-      pointer-events: none;
-    }
-
-    .vide {
-      text-align: center;
-      color: var(--muted);
-      padding: 3rem 1rem;
+    .erreur {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
     }
   </style>
 </head>
@@ -281,7 +224,7 @@
   <header>
     <div class="container">
       <h1 id="titre-site">1re — Enseignement Scientifique</h1>
-      <p id="sous-titre">Supports de cours, activités et fiches méthodes</p>
+      <p id="sous-titre">Supports de cours, activités, vidéos et fiches méthodes</p>
     </div>
   </header>
 
@@ -292,18 +235,239 @@
     </div>
   </div>
 
-  <main class="container" id="contenu"></main>
+  <main class="container">
+    <div id="alerte"></div>
+    <div id="contenu"></div>
+  </main>
 
   <script>
-    let data = null;
+    const DONNEES_PAR_DEFAUT = {
+      titreSite: "1re — Enseignement Scientifique",
+      sousTitre: "Supports de cours, activités, vidéos et fiches méthodes",
+      themes: [
+        {
+          id: "theme-1",
+          numero: "Thème 1",
+          titre: "Une longue histoire de la matière",
+          chapitres: [
+            {
+              id: "chap-1-1",
+              numero: "Chapitre 1",
+              titre: "La matière qui nous entoure",
+              seances: [
+                {
+                  code: "Séance 111",
+                  titre: "Les éléments chimiques terrestres et leur origine",
+                  activites: [],
+                  capacites: ["Analyser et produire des représentations graphiques"],
+                  supports: [
+                    "Diagramme de répartition des éléments chimiques dans l’Univers",
+                    "Tableau de répartition des éléments chimiques dans un organisme vivant"
+                  ],
+                  documents: [
+                    { label: "Séance 111 (PDF)", url: "https://drive.google.com/file/d/1-D2Q52u192KDWXGhsHPsdrRVVMct8vEy/view?usp=drivesdk" },
+                    { label: "Cours Ch.1 (PDF)", url: "https://drive.google.com/file/d/1Qn0T5CpprfgwpbuK7jRjHzsgyF8G1rtV/view?usp=drivesdk" }
+                  ]
+                },
+                {
+                  code: "Séance 112",
+                  titre: "La matière qui compose la vie",
+                  activites: [],
+                  capacites: [
+                    "Observation et comparaison de molécules",
+                    "Comprendre une expérience historique",
+                    "Avoir un regard critique"
+                  ],
+                  supports: [
+                    "Molécules minérale et organique",
+                    "Expérience de Miller",
+                    "Article de National Geographic"
+                  ],
+                  documents: [
+                    { label: "Séance 112 (PDF)", url: "https://drive.google.com/file/d/1JytdIttKve1Zy8uP_uqeHeo36XWK15OL/view?usp=drivesdk" },
+                    { label: "Article National Geographic (PDF)", url: "https://drive.google.com/file/d/1WtbnFi--ML59bHfZv-G1y87mL0CSR8jK/view?usp=drivesdk" }
+                  ]
+                },
+                {
+                  code: "Séance 113",
+                  titre: "La vie sur Terre, une exception",
+                  activites: [],
+                  capacites: [
+                    "Formaliser mathématiquement un problème biologique",
+                    "Extraire des informations de documents",
+                    "Avoir un regard critique"
+                  ],
+                  supports: [
+                    "Équation de Drake",
+                    "Documents liés à la place de la Terre et aux conditions de la vie",
+                    "Paradoxe de Fermi"
+                  ],
+                  documents: [
+                    { label: "Séance 113 (PDF)", url: "https://drive.google.com/file/d/134XUBkW8b1sczpQAVEJmnnsr8A-3OdBg/view?usp=drivesdk" }
+                  ]
+                },
+                {
+                  code: "Séance 114",
+                  titre: "Le rapport de notre civilisation à l’énergie",
+                  activites: [],
+                  capacites: ["Comprendre les enjeux de la transition énergétique"],
+                  supports: [
+                    "Échelle de Kardashev",
+                    "Calcul du niveau d’énergie d’une civilisation et capacité d’utilisation de l’énergie solaire"
+                  ],
+                  documents: [
+                    { label: "Séance 114 (PDF)", url: "https://drive.google.com/file/d/1l34XQ5QHn9YVmq2PEqFYY2CjUHv9uGEa/view?usp=drivesdk" },
+                    { label: "Diaporama (PPTX)", url: "https://drive.google.com/file/d/1_m75tsTNXd9O-g2y4jKzsX_3AR_QGuf8/view?usp=drivesdk" },
+                    { label: "Vidéo Kardashev (MP4)", url: "https://drive.google.com/file/d/1-NHVqI-oTIQUyk3oGrL4AsniT3eKQSo4/view?usp=drivesdk" }
+                  ]
+                },
+                {
+                  code: "Séance 115",
+                  titre: "Les cristaux dans les roches",
+                  activites: [
+                    "Activité 1 : Distinguer les échelles d’organisation",
+                    "Activité 2 : La nature, architecte des cristaux"
+                  ],
+                  capacites: [
+                    "Relier l’organisation minérale de la maille à la roche",
+                    "Observer, comparer et manipuler afin de comprendre l’organisation minérale en fonction de la vitesse de refroidissement"
+                  ],
+                  supports: [
+                    "Document du livre sur les échelles d’organisation du vivant à compléter",
+                    "Échantillons de basalte et de gabbro"
+                  ],
+                  documents: [
+                    { label: "Cours Ch.1 (PDF)", url: "https://drive.google.com/file/d/1Qn0T5CpprfgwpbuK7jRjHzsgyF8G1rtV/view?usp=drivesdk" }
+                  ]
+                },
+                {
+                  code: "Séance 116",
+                  titre: "Les cristaux dans le monde vivant",
+                  activites: ["Démarche d’investigation sur les calculs rénaux"],
+                  capacites: ["Comprendre l’organisation d’un cristal et son impact sur la santé humaine"],
+                  supports: ["Activité sur la découverte d’un cristal dans le monde vivant"],
+                  documents: [
+                    { label: "Cours Ch.1 (PDF)", url: "https://drive.google.com/file/d/1Qn0T5CpprfgwpbuK7jRjHzsgyF8G1rtV/view?usp=drivesdk" }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "chap-1-2",
+              numero: "Chapitre 2",
+              titre: "La cellule, une structure complexe",
+              seances: [
+                {
+                  code: "Séance 121",
+                  titre: "La théorie cellulaire",
+                  activites: [
+                    "Activité : comprendre les difficultés rencontrées par les pionniers de l’observation cellulaire"
+                  ],
+                  capacites: [
+                    "Manipuler afin de réaliser une coupe de tige de sureau",
+                    "Observer en utilisant divers dispositifs (Loupe binoculaire/microscope optique)"
+                  ],
+                  supports: ["Sureau", "Loupe binoculaire et microscope"],
+                  documents: [
+                    { label: "Documents (PDF)", url: "https://drive.google.com/file/d/1YT6I9RYbMILUGYlu2WinjcNBTzOnOtFz/view?usp=drivesdk" },
+                    { label: "Cours Ch.2 (PDF)", url: "https://drive.google.com/file/d/1m4chTuTQuRx_WEaeLQR-vgKqFxPxksMS/view?usp=drivesdk" }
+                  ]
+                },
+                {
+                  code: "Séance 122",
+                  titre: "Voir au microscope, jusqu’où ?",
+                  activites: [
+                    "Activité 1 : Le top des microscopes",
+                    "Activité 2 : Voir le contenu des cellules"
+                  ],
+                  capacites: [
+                    "Extraire et organiser des informations à partir de micrographies, textes et documents du livre"
+                  ],
+                  supports: [
+                    "Documents du livre sur MEB et MET",
+                    "Définition des échelles du vivant à partir de documents du livre"
+                  ],
+                  documents: [
+                    { label: "Microscopie (PDF)", url: "https://drive.google.com/file/d/1pKOC7af-MaGVymSFHrjMnGIh5U8bk-P5/view?usp=drivesdk" },
+                    { label: "Livre p.58-59 (PDF)", url: "https://drive.google.com/file/d/1H5akvERxwUTmLqilykWok_qLvc1WwR3Q/view?usp=drivesdk" },
+                    { label: "Cours Ch.2 (PDF)", url: "https://drive.google.com/file/d/1m4chTuTQuRx_WEaeLQR-vgKqFxPxksMS/view?usp=drivesdk" }
+                  ]
+                },
+                {
+                  code: "Séance 123",
+                  titre: "La membrane plasmique des cellules",
+                  activites: [],
+                  capacites: ["Pratiquer une démarche d’investigation"],
+                  supports: ["Levure", "Coloration au bleu de méthylène", "Microscope"],
+                  documents: [
+                    { label: "TP Séance 123 (PDF)", url: "https://drive.google.com/file/d/13igHHmezHNH5M38t9x2FhhG4Ojpr_NXP/view?usp=drivesdk" },
+                    { label: "Cours Ch.2 (PDF)", url: "https://drive.google.com/file/d/1m4chTuTQuRx_WEaeLQR-vgKqFxPxksMS/view?usp=drivesdk" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "chap-2-1",
+          numero: "Chapitre 1",
+          titre: "L'énergie reçue par la Terre",
+          seances: [
+            {
+              code: "Séance 211",
+              titre: "Effet de serre et avenir climatique terrestre",
+              activites: ["Tâche complexe en binôme"],
+              capacites: [],
+              supports: [
+                "Mesures de CO2 dans les glaces de l'Antarctique",
+                "Albédo et fonte des glaces",
+                "Solubilité du CO2 et du méthane",
+                "Incendies au Brésil"
+              ],
+              documents: [
+                { label: "Séance 211 (PDF)", url: "https://drive.google.com/file/d/1X2r1mMep_B5NYdipp07z7o95E4VSfGlZ/view?usp=drivesdk" }
+              ]
+            },
+            {
+              code: "Séance 212",
+              titre: "La répartition de l’énergie solaire sur Terre",
+              activites: [
+                "Activité 1 : La puissance radiative reçue par une surface",
+                "Activité 2 : La variation de l’énergie reçue au cours de la journée"
+              ],
+              capacites: [],
+              supports: [
+                "Modélisation angle d'incidence",
+                "Évolution puissance solaire et température à Bernay"
+              ],
+              documents: [
+                { label: "Séance 212 (PDF)", url: "https://drive.google.com/file/d/1asGQqnPWclb26tlnkjYr87-Uo3vdOP4g/view?usp=drivesdk" }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    let data = DONNEES_PAR_DEFAUT;
     let chapitreActif = "tous";
     let termeRecherche = "";
 
     async function init() {
-      const res = await fetch("cours.json");
-      data = await res.json();
-      document.getElementById("titre-site").textContent = data.titreSite;
-      document.getElementById("sous-titre").textContent = data.sousTitre;
+      try {
+        const res = await fetch("cours.json", { cache: "no-store" });
+        if (res.ok) {
+          data = await res.json();
+        }
+      } catch (err) {
+        if (window.location.protocol !== "file:") {
+          document.getElementById("alerte").innerHTML =
+            `<div class="erreur"><strong>Attention :</strong> <code>cours.json</code> n'a pas pu être chargé (${err.message}). Affichage des données intégrées de secours.</div>`;
+        }
+      }
+
+      document.getElementById("titre-site").textContent = data.titreSite || "1re — Enseignement Scientifique";
+      document.getElementById("sous-titre").textContent = data.sousTitre || "";
       rendreFiltres();
       rendreContenu();
     }
@@ -311,11 +475,12 @@
     function rendreFiltres() {
       const zone = document.getElementById("filtres");
       zone.innerHTML = "";
-
       const items = [{ id: "tous", label: "Tout le programme" }];
-      data.themes.forEach(t => {
-        t.chapitres.forEach(c => {
-          items.push({ id: c.id, label: `${c.numero} : ${c.titre}` });
+      (data.themes || []).forEach(t => {
+        (t.chapitres || []).forEach(c => {
+          if (c.seances && c.seances.length > 0) {
+            items.push({ id: c.id, label: `${t.numero} · ${c.numero} : ${c.titre}` });
+          }
         });
       });
 
@@ -336,21 +501,20 @@
       const main = document.getElementById("contenu");
       main.innerHTML = "";
       const q = termeRecherche.trim().toLowerCase();
-      let totalAffiche = 0;
+      let total = 0;
 
-      data.themes.forEach(theme => {
+      (data.themes || []).forEach(theme => {
         const themeDiv = document.createElement("section");
         themeDiv.className = "theme-bloc";
-        let themeHasContent = false;
+        let aDuContenu = false;
 
-        theme.chapitres.forEach(chap => {
+        (theme.chapitres || []).forEach(chap => {
           if (chapitreActif !== "tous" && chap.id !== chapitreActif) return;
 
-          const seancesFiltrees = chap.seances.filter(s => {
+          const seancesFiltrees = (chap.seances || []).filter(s => {
             if (!q) return true;
             const texte = [
-              s.code,
-              s.titre,
+              s.code, s.titre,
               ...(s.activites || []),
               ...(s.capacites || []),
               ...(s.supports || [])
@@ -358,14 +522,12 @@
             return texte.includes(q);
           });
 
-          if (seancesFiltrees.length === 0) return;
-          themeHasContent = true;
-          totalAffiche += seancesFiltrees.length;
+          if (!seancesFiltrees.length) return;
+          aDuContenu = true;
+          total += seancesFiltrees.length;
 
           const chapDiv = document.createElement("div");
-          chapDiv.className = "chapitre-bloc";
           chapDiv.innerHTML = `<h3 class="chapitre-titre">${chap.numero} : ${chap.titre}</h3>`;
-
           const grille = document.createElement("div");
           grille.className = "grille-seances";
 
@@ -377,18 +539,14 @@
               ? `<ul class="activites-liste">${s.activites.map(a => `<li>${a}</li>`).join("")}</ul>`
               : "";
 
-            const docsHTML = (s.documents && s.documents.length)
-              ? s.documents.map(d => d.url
-                  ? `<a class="btn-pdf" href="${d.url}" target="_blank" rel="noopener noreferrer">📄 ${d.label}</a>`
-                  : `<span class="btn-pdf indispo">⏳ ${d.label} (bientôt)</span>`
-                ).join("")
-              : "";
+            const docsHTML = (s.documents || [])
+              .filter(d => d.url)
+              .map(d => `<a class="btn-pdf" href="${d.url}" target="_blank" rel="noopener noreferrer">📄 ${d.label}</a>`)
+              .join("");
 
             carte.innerHTML = `
               <div>
-                <div class="seance-top">
-                  <span class="code-seance">${s.code}</span>
-                </div>
+                <span class="code-seance">${s.code}</span>
                 <h3>${s.titre}</h3>
                 ${activitesHTML}
                 <details>
@@ -406,7 +564,7 @@
           themeDiv.appendChild(chapDiv);
         });
 
-        if (themeHasContent) {
+        if (aDuContenu) {
           themeDiv.insertAdjacentHTML(
             "afterbegin",
             `<div class="theme-header">
@@ -418,8 +576,8 @@
         }
       });
 
-      if (totalAffiche === 0) {
-        main.innerHTML = `<p class="vide">Aucune séance ne correspond à ta recherche.</p>`;
+      if (total === 0) {
+        main.innerHTML = `<p style="text-align:center;color:#475569;padding:2rem;">Aucune séance trouvée.</p>`;
       }
     }
 
