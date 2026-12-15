@@ -249,6 +249,16 @@
       border-radius: 8px;
     }
 
+    .alerte-json {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+    }
+
     footer { background: #0f172a; color: #cbd5e1; padding: 1.2rem; font-size: 0.88rem; border-top: 3px solid #1d4ed8; }
     .footer-inner { max-width: 1060px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
     .footer-brand { display: flex; align-items: center; gap: 0.75rem; }
@@ -283,6 +293,7 @@
   </div>
 
   <main class="container">
+    <div id="alerte"></div>
     <div id="contenu"></div>
   </main>
 
@@ -304,222 +315,49 @@
       etablissement: "Lycée — Saint-Étienne (Académie de Lyon)",
       titreSite: "1re — Enseignement Scientifique",
       sousTitre: "Supports de cours, séances, activités, vidéos et fiches méthodes",
-      themes: [
-        {
-          id: "theme-1",
-          numero: "Thème 1",
-          titre: "Une longue histoire de la matière",
-          chapitres: [
-            {
-              id: "chap-1-1",
-              numero: "Chapitre 1",
-              titre: "La matière qui nous entoure",
-              couleur: "#1d4ed8",
-              couleurSoft: "#eff6ff",
-              couleurBordure: "#bfdbfe",
-              coursPdf: [
-                {
-                  label: "Cours complet — Chapitre 1 (PDF)",
-                  url: "https://drive.google.com/file/d/1Qn0T5CpprfgwpbuK7jRjHzsgyF8G1rtV/view?usp=drivesdk",
-                  visible: true
-                }
-              ],
-              seances: [
-                {
-                  code: "Séance 111",
-                  titre: "Les éléments chimiques terrestres et leur origine",
-                  modalite: "",
-                  activites: [],
-                  capacites: ["Analyser et produire des représentations graphiques"],
-                  supports: [
-                    "Diagramme de répartition des éléments chimiques dans l’Univers",
-                    "Tableau de répartition des éléments chimiques dans un organisme vivant"
-                  ],
-                  documents: [
-                    { label: "Séance 111 (PDF)", url: "https://drive.google.com/file/d/1-D2Q52u192KDWXGhsHPsdrRVVMct8vEy/view?usp=drivesdk", visible: true }
-                  ]
-                },
-                {
-                  code: "Séance 112",
-                  titre: "La matière qui compose la vie",
-                  modalite: "",
-                  activites: [],
-                  capacites: ["Observation et comparaison de molécules", "Comprendre une expérience historique", "Avoir un regard critique"],
-                  supports: ["Molécules minérale et organique", "Expérience de Miller", "Article de National Geographic"],
-                  documents: [
-                    { label: "Séance 112 (PDF)", url: "https://drive.google.com/file/d/1JytdIttKve1Zy8uP_uqeHeo36XWK15OL/view?usp=drivesdk", visible: true },
-                    { label: "Article National Geographic (PDF)", url: "https://drive.google.com/file/d/1WtbnFi--ML59bHfZv-G1y87mL0CSR8jK/view?usp=drivesdk", visible: true }
-                  ]
-                },
-                {
-                  code: "Séance 113",
-                  titre: "La vie sur Terre, une exception",
-                  modalite: "",
-                  activites: [],
-                  capacites: ["Formaliser mathématiquement un problème biologique", "Extraire des informations de documents", "Avoir un regard critique"],
-                  supports: ["Équation de Drake", "Documents liés à la place de la Terre et aux conditions de la vie", "Paradoxe de Fermi"],
-                  documents: [
-                    { label: "Séance 113 (PDF)", url: "https://drive.google.com/file/d/134XUBkW8b1sczpQAVEJmnnsr8A-3OdBg/view?usp=drivesdk", visible: true }
-                  ]
-                },
-                {
-                  code: "Séance 114",
-                  titre: "Le rapport de notre civilisation à l’énergie",
-                  modalite: "",
-                  activites: [],
-                  capacites: ["Comprendre les enjeux de la transition énergétique"],
-                  supports: ["Échelle de Kardashev", "Calcul du niveau d’énergie d’une civilisation et capacité d’utilisation de l’énergie solaire"],
-                  documents: [
-                    { label: "Séance 114 (PDF)", url: "https://drive.google.com/file/d/1l34XQ5QHn9YVmq2PEqFYY2CjUHv9uGEa/view?usp=drivesdk", visible: true },
-                    { label: "Diaporama (PPTX)", url: "https://drive.google.com/file/d/1_m75tsTNXd9O-g2y4jKzsX_3AR_QGuf8/view?usp=drivesdk", visible: true },
-                    { label: "Vidéo Kardashev (MP4)", url: "https://drive.google.com/file/d/1-NHVqI-oTIQUyk3oGrL4AsniT3eKQSo4/view?usp=drivesdk", visible: true }
-                  ]
-                },
-                {
-                  code: "Séance 115",
-                  titre: "Les cristaux dans les roches",
-                  modalite: "Cours magistral",
-                  activites: ["Activité 1 : Distinguer les échelles d’organisation", "Activité 2 : La nature, architecte des cristaux"],
-                  capacites: ["Relier l’organisation minérale de la maille à la roche", "Observer, comparer et manipuler afin de comprendre l’organisation minérale en fonction de la vitesse de refroidissement"],
-                  supports: ["Document du livre sur les échelles d’organisation du vivant à compléter", "Échantillons de basalte et de gabbro"],
-                  documents: []
-                },
-                {
-                  code: "Séance 116",
-                  titre: "Les cristaux dans le monde vivant",
-                  modalite: "",
-                  activites: ["Démarche d’investigation sur les calculs rénaux"],
-                  capacites: ["Comprendre l’organisation d’un cristal et son impact sur la santé humaine"],
-                  supports: ["Activité sur la découverte d’un cristal dans le monde vivant"],
-                  documents: [
-                    { label: "Séance 116 (PDF)", url: "https://drive.google.com/file/d/1Zt7dz6yeJULxaXxLqg4rzht5s6DFV3vN/view?usp=drivesdk", visible: true }
-                  ]
-                }
-              ]
-            },
-            {
-              id: "chap-1-2",
-              numero: "Chapitre 2",
-              titre: "La cellule, une structure complexe",
-              couleur: "#0f766e",
-              couleurSoft: "#f0fdfa",
-              couleurBordure: "#99f6e4",
-              coursPdf: [
-                {
-                  label: "Cours complet — Chapitre 2 (PDF)",
-                  url: "https://drive.google.com/file/d/1m4chTuTQuRx_WEaeLQR-vgKqFxPxksMS/view?usp=drivesdk",
-                  visible: true
-                }
-              ],
-              seances: [
-                {
-                  code: "Séance 121",
-                  titre: "La théorie cellulaire",
-                  modalite: "",
-                  activites: ["Activité : comprendre les difficultés rencontrées par les pionniers de l’observation cellulaire"],
-                  capacites: ["Manipuler afin de réaliser une coupe de tige de sureau", "Observer en utilisant divers dispositifs (Loupe binoculaire/microscope optique)"],
-                  supports: ["Sureau", "Loupe binoculaire et microscope"],
-                  documents: [
-                    { label: "Documents Séance 121 (PDF)", url: "https://drive.google.com/file/d/1YT6I9RYbMILUGYlu2WinjcNBTzOnOtFz/view?usp=drivesdk", visible: true }
-                  ]
-                },
-                {
-                  code: "Séance 122",
-                  titre: "Voir au microscope, jusqu’où ?",
-                  modalite: "",
-                  activites: ["Activité 1 : Le top des microscopes", "Activité 2 : Voir le contenu des cellules"],
-                  capacites: ["Extraire et organiser des informations à partir de micrographies, textes et documents du livre"],
-                  supports: ["Documents du livre sur MEB et MET", "Définition des échelles du vivant à partir de documents du livre"],
-                  documents: [
-                    { label: "Microscopie Séance 122 (PDF)", url: "https://drive.google.com/file/d/1pKOC7af-MaGVymSFHrjMnGIh5U8bk-P5/view?usp=drivesdk", visible: true },
-                    { label: "Livre p.58-59 (PDF)", url: "https://drive.google.com/file/d/1H5akvERxwUTmLqilykWok_qLvc1WwR3Q/view?usp=drivesdk", visible: true }
-                  ]
-                },
-                {
-                  code: "Séance 123",
-                  titre: "La membrane plasmique des cellules",
-                  modalite: "",
-                  activites: [],
-                  capacites: ["Pratiquer une démarche d’investigation"],
-                  supports: ["Levure", "Coloration au bleu de méthylène", "Microscope"],
-                  documents: [
-                    { label: "TP Séance 123 (PDF)", url: "https://drive.google.com/file/d/13igHHmezHNH5M38t9x2FhhG4Ojpr_NXP/view?usp=drivesdk", visible: true }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          id: "theme-2",
-          numero: "Thème 2",
-          titre: "Le Soleil, notre source d'énergie",
-          chapitres: [
-            {
-              id: "chap-2-1",
-              numero: "Chapitre 1",
-              titre: "L'énergie reçue par la Terre",
-              couleur: "#b45309",
-              couleurSoft: "#fffbeb",
-              couleurBordure: "#fde68a",
-              coursPdf: [],
-              seances: [
-                {
-                  code: "Séance 211",
-                  titre: "Effet de serre et avenir climatique terrestre",
-                  modalite: "",
-                  activites: ["Tâche complexe en binôme"],
-                  capacites: [],
-                  supports: ["Mesures de CO2 dans les glaces de l'Antarctique", "Albédo et fonte des glaces", "Solubilité du CO2 et du méthane", "Incendies au Brésil"],
-                  documents: [
-                    { label: "Séance 211 (PDF)", url: "https://drive.google.com/file/d/1X2r1mMep_B5NYdipp07z7o95E4VSfGlZ/view?usp=drivesdk", visible: true }
-                  ]
-                },
-                {
-                  code: "Séance 212",
-                  titre: "La répartition de l’énergie solaire sur Terre",
-                  modalite: "",
-                  activites: ["Activité 1 : La puissance radiative reçue par une surface", "Activité 2 : La variation de l’énergie reçue au cours de la journée"],
-                  capacites: [],
-                  supports: ["Modélisation angle d'incidence", "Évolution puissance solaire et température à Bernay"],
-                  documents: [
-                    { label: "Séance 212 (PDF)", url: "https://drive.google.com/file/d/1asGQqnPWclb26tlnkjYr87-Uo3vdOP4g/view?usp=drivesdk", visible: true }
-                  ]
-                }
-              ]
-            },
-            {
-              id: "chap-2-2",
-              numero: "Chapitre 2",
-              titre: "La conversion de l'énergie solaire par les plantes",
-              couleur: "#6d28d9",
-              couleurSoft: "#f5f3ff",
-              couleurBordure: "#ddd6fe",
-              coursPdf: [],
-              seances: []
-            }
-          ]
-        }
-      ]
+      themes: []
     };
 
-    const STORAGE_KEY = "1es_visibilite_pdf_v1";
     let data = DONNEES_PAR_DEFAUT;
     let chapitreActif = "tous";
     let termeRecherche = "";
 
-    function chargerOverridesLocaux() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      } catch (e) {
-        return {};
+    function estDocumentVisible(itemObj) {
+      if (!itemObj || !Object.prototype.hasOwnProperty.call(itemObj, "visible")) {
+        return true;
       }
+      if (itemObj.visible === false || itemObj.visible === "false" || itemObj.visible === 0) {
+        return false;
+      }
+      return true;
     }
 
-    function estDocumentVisible(docKey, itemObj, overrides) {
-      if (Object.prototype.hasOwnProperty.call(overrides, docKey)) return Boolean(overrides[docKey]);
-      if (Object.prototype.hasOwnProperty.call(itemObj, "visible")) return Boolean(itemObj.visible);
-      return true;
+    async function chargerJson() {
+      const alerteEl = document.getElementById("alerte");
+      try {
+        const res = await fetch("cours.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) {
+          alerteEl.innerHTML = `<div class="alerte-json">Impossible de charger <code>cours.json</code> (erreur ${res.status}).</div>`;
+          return;
+        }
+        data = await res.json();
+        alerteEl.innerHTML = "";
+      } catch (e) {
+        alerteEl.innerHTML = `<div class="alerte-json">Erreur de lecture de <code>cours.json</code> : ${e.message}.</div>`;
+        return;
+      }
+
+      const prof = data.professeur || "Joris Caccamo";
+      const etab = data.etablissement || "Lycée — Saint-Étienne (Académie de Lyon)";
+      document.getElementById("prof-nom").textContent = prof;
+      document.getElementById("prof-etablissement").textContent = etab;
+      document.getElementById("footer-prof").textContent = prof;
+      document.getElementById("footer-etab").textContent = etab;
+      document.getElementById("titre-site").textContent = data.titreSite || "1re — Enseignement Scientifique";
+      document.getElementById("sous-titre").textContent = data.sousTitre || "";
+
+      rendreFiltres();
+      rendreContenu();
     }
 
     function rendreFiltres() {
@@ -527,8 +365,8 @@
       zone.innerHTML = "";
       const items = [{ id: "tous", label: "Tout le programme", couleur: "#0f172a" }];
 
-      data.themes.forEach(t => {
-        t.chapitres.forEach(c => {
+      (data.themes || []).forEach(t => {
+        (t.chapitres || []).forEach(c => {
           items.push({
             id: c.id,
             label: `${t.numero} · ${c.numero} : ${c.titre}`,
@@ -555,15 +393,14 @@
       const main = document.getElementById("contenu");
       main.innerHTML = "";
       const q = termeRecherche.trim().toLowerCase();
-      const overrides = chargerOverridesLocaux();
       let total = 0;
 
-      data.themes.forEach(theme => {
+      (data.themes || []).forEach(theme => {
         const themeDiv = document.createElement("section");
         themeDiv.className = "theme-bloc";
         let aDuContenu = false;
 
-        theme.chapitres.forEach(chap => {
+        (theme.chapitres || []).forEach(chap => {
           if (chapitreActif !== "tous" && chap.id !== chapitreActif) return;
 
           const coursMatch = !q || (chap.coursPdf || []).some(p => p.label.toLowerCase().includes(q)) ||
@@ -596,9 +433,8 @@
 
           const pdfsCours = (chap.coursPdf || []).filter(p => p.url);
           const coursBtnsHTML = pdfsCours.length
-            ? `<div class="cours-btns">${pdfsCours.map((p, idx) => {
-                const visible = estDocumentVisible(`cours::${chap.id}::${idx}`, p, overrides);
-                return visible
+            ? `<div class="cours-btns">${pdfsCours.map(p => {
+                return estDocumentVisible(p)
                   ? `<a class="btn-cours-chapitre" href="${p.url}" target="_blank" rel="noopener noreferrer">📘 ${p.label}</a>`
                   : `<span class="badge-bloque">🔒 ${p.label} (non vu en classe)</span>`;
               }).join("")}</div>`
@@ -619,7 +455,7 @@
             const grille = document.createElement("div");
             grille.className = "grille-seances";
 
-            seancesFiltrees.forEach((s, sIdx) => {
+            seancesFiltrees.forEach(s => {
               const carte = document.createElement("article");
               carte.className = "carte-seance";
 
@@ -630,9 +466,8 @@
 
               const docsAvecUrl = (s.documents || []).filter(d => d.url);
               const docsHTML = docsAvecUrl.length
-                ? docsAvecUrl.map((d, dIdx) => {
-                    const visible = estDocumentVisible(`seance::${chap.id}::${s.code || sIdx}::${dIdx}`, d, overrides);
-                    return visible
+                ? docsAvecUrl.map(d => {
+                    return estDocumentVisible(d)
                       ? `<a class="btn-seance" href="${d.url}" target="_blank" rel="noopener noreferrer">📄 ${d.label}</a>`
                       : `<span class="badge-bloque">🔒 ${d.label} (non vu)</span>`;
                   }).join("")
@@ -687,8 +522,7 @@
       rendreContenu();
     });
 
-    rendreFiltres();
-    rendreContenu();
+    chargerJson();
   </script>
 </body>
 </html>
